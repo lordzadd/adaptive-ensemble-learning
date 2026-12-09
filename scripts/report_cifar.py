@@ -11,7 +11,10 @@ rows = s['test']
 fig, ax = plt.subplots(figsize=(8, 4.5))
 for r in rows:
     ax.scatter(r['cost_fraction'], r['accuracy']*100, s=65)
-    ax.annotate(r['method'], (r['cost_fraction'], r['accuracy']*100), xytext=(5, 6), textcoords='offset points', fontsize=9)
+    offset = {'RL controller': (5, -16), 'EfficientNet-B0': (-40, 9), 'Uniform ensemble': (-85, 9)}.get(r['method'], (5, 6))
+    ax.annotate(r['method'], (r['cost_fraction'], r['accuracy']*100), xytext=offset, textcoords='offset points', fontsize=9)
+ax.set_xlim(.15, 1.08)
+ax.set_ylim(80.5, 88.1)
 ax.set(xlabel='Estimated model cost / full ensemble cost', ylabel='Test accuracy (%)', title='CIFAR-10: measured quick experiment')
 ax.grid(alpha=.2)
 fig.tight_layout()

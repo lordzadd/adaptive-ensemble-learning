@@ -4,7 +4,13 @@ Sequential classifier selection with reinforcement learning and an explicit **ST
 
 The controller observes only classifiers that it has already queried. It can request another classifier or return the current prediction. This fixes the circular inference dependency in the supplied proposal.
 
-**Status:** the digits pilot is trained and measured. The CIFAR-10 workflow is an extension; its results require a completed run. The presentation reports the verified digits snapshot.
+**Status:** the digits pilot and a reduced CIFAR-10 experiment are trained and measured. The CIFAR run completed on a Colab Tesla T4. The full CIFAR study remains unrun. The original presentation reports the verified digits snapshot.
+
+**New GPU result:** the CIFAR controller reaches 87.00% accuracy on 800 held-out images, using 1.524 classifiers on average. The full ensemble reaches 87.50%. Estimated model cost falls by 45.2%. EfficientNet alone also reaches 87.00% with lower estimated cost. This is evidence for conditional execution, not general superiority.
+
+- [Executed GPU notebook](notebooks/CIFAR10_Executed.ipynb)
+- [CIFAR results and limitations](docs/CIFAR_RESULTS.md)
+- [GPU execution evidence](docs/EXECUTION.md)
 
 ## Start here
 
@@ -57,6 +63,8 @@ The dataset ships with scikit-learn. No external dataset download is required fo
 
 ## Run the CIFAR-10 extension
 
+Open [the self-contained Colab notebook](notebooks/CIFAR10_Colab.ipynb) to use a GPU. Its source cells include the project code. It needs no GitHub token.
+
 Install the additional dependencies in a compatible PyTorch environment. Colab with a GPU is recommended for this experiment.
 
 ```bash
@@ -73,6 +81,19 @@ python cifar_experiment.py --output cifar_results_full
 The extension uses ImageNet-pretrained MobileNetV3-Small, ResNet-18, and EfficientNet-B0. Their feature extractors remain frozen. Linear classification heads train on the base-model split. This is frozen-feature transfer learning, not end-to-end fine-tuning.
 
 The full protocol uses 40,000 base-model examples, 5,000 controller examples, and 5,000 validation examples. Evaluation uses the 10,000 official test images. The quick mode uses smaller disjoint subsets. Read its generated metadata for the actual sizes and settings.
+
+After training, run actual conditional inference from saved heads and controller weights:
+
+```bash
+python cifar_demo.py --artifacts cifar_results --index 0
+python cifar_demo.py --artifacts cifar_results --image example.jpg --device cpu
+```
+
+Validate downloaded results without a GPU:
+
+```bash
+python scripts/validate_cifar_results.py --artifacts cifar_results
+```
 
 Downloads, model loading, and feature extraction add runtime. A quick run does not establish full-dataset performance. An unexecuted notebook or allocated GPU does not establish training success.
 
@@ -112,7 +133,7 @@ Exact evidence is in [summary.json](results/summary.json), [test metrics](result
 - The implemented aggregation is uniform averaging over queried classifiers.
 - Offline training caches predictions. Actual lazy inference never computes skipped classifiers.
 - Bootstrap intervals cover fixed test predictions, not uncertainty from retraining.
-- CIFAR-10 performance remains unverified until an executed run produces results.
+- The CIFAR quick run is verified. Full-dataset performance remains unverified.
 - The larger proposal still needs repeated seeds, cost-aware ablations, and stronger stopping baselines.
 
 Team: Khiem Tran, Ram Iyer, Anubhab LNU, and Ritvik Sharma.
