@@ -1,6 +1,8 @@
-# CIFAR-10 GPU run
+# Historical reduced CIFAR-10 GPU run
 
-**Scope: reduced-data frozen-feature experiment. The full dataset study remains unrun.**
+**Historical scope: reduced-data frozen-feature experiment on the T4.**
+
+The later full-data H100 run is complete. Read the [full results](FULL_RESULTS.md) for the current conclusion.
 
 GPU: Tesla T4. PyTorch: 2.14.1+cu130. Experiment time: 187.6 seconds.
 

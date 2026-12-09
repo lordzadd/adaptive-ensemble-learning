@@ -1,6 +1,8 @@
-# Measured digits results
+# Historical measured digits results
 
-These figures come from the delivered local run. They do not describe CIFAR-10.
+These figures come from the earlier local digits run. They do not describe CIFAR-10.
+
+The full CIFAR-10 H100 run is complete. Read the [full results](FULL_RESULTS.md) for the current presentation.
 
 | Method | Accuracy | NLL | ECE | Calls |
 |---|---:|---:|---:|---:|
@@ -69,6 +71,6 @@ The delivered checks compare lazy inference with the cached simulator on 120 tes
 
 ## Remaining work
 
-The reduced CIFAR-10 extension completed on a Colab Tesla T4. Its separate [results report](CIFAR_RESULTS.md) preserves the dataset distinction. Full-scale training, repeated data splits, and stronger stopping baselines remain necessary.
+The reduced T4 run and full H100 run are complete. Their [historical](CIFAR_RESULTS.md) and [current](FULL_RESULTS.md) reports preserve the dataset distinction. Repeated data splits, backbone fine-tuning, and stronger stopping baselines remain follow-up work.
 
 The digits controller uses equal-cost rewards. Its latency measurements do not imply that the reward directly optimizes latency.

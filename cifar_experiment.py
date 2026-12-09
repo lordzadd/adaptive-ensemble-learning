@@ -26,6 +26,19 @@ NAMES = ['MobileNetV3-Small', 'ResNet18', 'EfficientNet-B0']
 core.N = 3
 
 
+def configure_precision():
+    """Use one IEEE float32 policy for cached, training, and live execution."""
+    if hasattr(torch.backends, 'fp32_precision'):
+        torch.backends.fp32_precision = 'ieee'
+        torch.backends.cuda.matmul.fp32_precision = 'ieee'
+        torch.backends.cudnn.fp32_precision = 'ieee'
+        torch.backends.cudnn.conv.fp32_precision = 'ieee'
+    else:
+        # Older PyTorch uses these legacy controls. Do not mix API families.
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+
+
 def make_splits(train_y, test_y, quick, seed=42):
     base, rest = train_test_split(np.arange(len(train_y)), test_size=10000, random_state=seed, stratify=train_y)
     controller, validation = train_test_split(rest, test_size=5000, random_state=seed+1, stratify=train_y[rest])
@@ -69,9 +82,9 @@ def build_models(device):
 
 
 @torch.inference_mode()
-def features(model, data, ids, device, batch_size):
+def features(model, data, ids, device, batch_size, workers=2):
     loader = DataLoader(Images(data, ids, model['transform']), batch_size=batch_size,
-                        shuffle=False, num_workers=2, pin_memory=device.type == 'cuda')
+                        shuffle=False, num_workers=workers, pin_memory=device.type == 'cuda')
     return torch.cat([model['net'](x.to(device)).cpu() for x, _ in loader])
 
 
@@ -131,7 +144,8 @@ def metric(name, prob, y, mask, costs):
 @torch.inference_mode()
 def model_prediction(model, image, device):
     x = model['transform'](image).unsqueeze(0).to(device)
-    return model['head'](model['net'](x)).softmax(1).cpu().numpy()[0]
+    probability = model['head'](model['net'](x)).softmax(1).cpu().numpy()[0].astype(float)
+    return probability / probability.sum()
 
 
 def lazy_predict(bundle, policy, image, device):
@@ -159,11 +173,15 @@ def main(args=None):
     parser.add_argument('--output', type=Path, default=Path('cifar_results'))
     parser.add_argument('--data', type=Path, default=Path('data'))
     parser.add_argument('--batch-size', type=int, default=128)
+    parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--threads', type=int, default=2)
+    parser.add_argument('--timing-images', type=int, default=16)
     parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     parser.add_argument('--seed', type=int, default=42)
     options = parser.parse_args(args)
     started = time.time()
-    torch.set_num_threads(2)
+    configure_precision()
+    torch.set_num_threads(options.threads)
     np.random.seed(options.seed); torch.manual_seed(options.seed)
     device = torch.device(options.device)
     if device.type == 'cuda' and not torch.cuda.is_available(): raise RuntimeError('CUDA requested but unavailable')
@@ -180,12 +198,12 @@ def main(args=None):
     for j, model in enumerate(bundle):
         before = time.time()
         print('Extracting frozen features:', model['name'], flush=True)
-        base_features = features(model, train, splits['base'], device, options.batch_size)
+        base_features = features(model, train, splits['base'], device, options.batch_size, options.workers)
         model['head'] = fit_head(base_features, labels['base'], device, options.seed+j, 35 if options.quick else 80)
         torch.save(model['head'].cpu().state_dict(), options.output/('head_'+str(j)+'.pt'))
         model['head'].to(device)
         for key in probabilities:
-            feat = features(model, test if key == 'test' else train, splits[key], device, options.batch_size)
+            feat = features(model, test if key == 'test' else train, splits[key], device, options.batch_size, options.workers)
             with torch.inference_mode():
                 probabilities[key].append(model['head'](feat.to(device)).softmax(1).cpu().numpy())
         image = train[int(splits['base'][0])][0]
@@ -198,6 +216,8 @@ def main(args=None):
         print('Completed', model['name'], 'seconds', round(time.time()-before, 2), flush=True)
     costs = np.asarray(costs)
     probabilities = {k: np.stack(v, axis=1).astype(float) for k, v in probabilities.items()}
+    for probability in probabilities.values():
+        probability /= probability.sum(axis=-1, keepdims=True)
     cp, vp, tp = [probabilities[k] for k in ['controller', 'validation', 'test']]
     vy, ty = labels['validation'], labels['test']
     reference = float(np.mean(vp.mean(1).argmax(1) == vy))
@@ -227,7 +247,7 @@ def main(args=None):
     hp, hm = confidence(tp, threshold)
     rows += [metric('RL controller', rp, ty, rm, costs), metric('Confidence rule', hp, ty, hm, costs)]
     latency = {'RL controller': [], 'Uniform ensemble': [], 'Validation-selected single': []}
-    for i in range(min(16, len(ty))):
+    for i in range(min(options.timing_images, len(ty))):
         image = test[int(splits['test'][i])][0]
         sync(device); t = time.perf_counter(); actual, mask = lazy_predict(bundle, policy, image, device); sync(device)
         latency['RL controller'].append((time.perf_counter()-t)*1000)
@@ -245,6 +265,18 @@ def main(args=None):
                       full_prediction=tp.mean(1).argmax(1), calls=rm.sum(1),
                       models=[';'.join(NAMES[j] for j in o) for o in orders])).to_csv(options.output/'test_predictions.csv', index=False)
     np.savez_compressed(options.output/'test_probabilities.npz', probabilities=tp, labels=ty, rl=rp, mask=rm)
+    np.savez_compressed(options.output/'validation_probabilities.npz', probabilities=vp, labels=vy)
+    sensitivity = []
+    for candidate, candidate_policy in zip(candidates, policies):
+        prediction, used, _, _ = core.rollout(candidate_policy, tp)
+        row = metric('RL', prediction, ty, used, costs)
+        row.update({'lambda': candidate['lambda'], 'seed': candidate['seed']})
+        sensitivity.append(row)
+    pd.DataFrame(sensitivity).to_csv(options.output/'test_policy_sensitivity.csv', index=False)
+    rng = np.random.default_rng(2026)
+    correct_rl = (rp.argmax(1) == ty).astype(float)
+    differences = correct_rl - (tp.mean(1).argmax(1) == ty)
+    boot = np.array([differences[rng.integers(0, len(ty), len(ty))].mean() for _ in range(3000)])
     summary = dict(dataset='CIFAR-10', mode='quick reduced-data pilot' if options.quick else 'full data study',
                    training='ImageNet backbones frozen; linear 10-class heads trained only on base split',
                    splits={k: len(v) for k, v in splits.items()}, seed=options.seed,
@@ -252,12 +284,15 @@ def main(args=None):
                    cost_model='Per-model median single-image wall time including transform, host/device transfer, backbone and head; fixed during policy training',
                    model_cost_ms=costs.tolist(), controller_reward='log p(true label) - lambda * queried model cost / full model cost',
                    first_model=NAMES[0], selected_policy=candidates[selected], confidence_threshold=threshold,
+                   full_validation_accuracy=reference, validation_single_accuracy=dict(zip(NAMES, validation_single)),
+                   policy_sensitivity=sensitivity, rl_minus_full_accuracy_bootstrap_95ci=np.quantile(boot, [.025, .975]).tolist(),
+                   configuration=dict(batch_size=options.batch_size, workers=options.workers, threads=options.threads, head_epochs=35 if options.quick else 80, policy_steps=400 if options.quick else 1500, fp32_precision='ieee', probability_normalization='float64 row sum'),
                    selection='Validation accuracy within 1 percentage point of full ensemble, then minimum estimated cost, then NLL; otherwise highest validation accuracy',
                    validation_selected_single=NAMES[best_single], test=rows, live_timing=timing,
-                   timing_limits='16 images, one ordered pass, no confidence interval; cost proxy excludes controller overhead; live timing includes controller overhead',
+                   timing_limits=f'{min(options.timing_images, len(ty))} images, one ordered pass, no latency confidence interval; cost proxy excludes controller overhead; live timing includes controller overhead',
                    device=str(device), gpu=torch.cuda.get_device_name(0) if device.type == 'cuda' else None,
                    torch=torch.__version__, platform=platform.platform(), seconds=time.time()-started,
-                   checks=['Training splits disjoint', 'Official test split stays separate', 'Live lazy predictions match cached simulator on 16 test images'],
+                   checks=['Training splits disjoint', 'Official test split stays separate', f'Live lazy predictions match cached simulator on {min(options.timing_images, len(ty))} test images'],
                    limitations=['One data split; quick mode uses one controller seed', 'Frozen-feature transfer learning, not backbone fine-tuning', 'No claim of a superior accuracy-cost frontier', 'Costs depend on this hardware'])
     (options.output/'summary.json').write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2), flush=True)

@@ -1,0 +1,277 @@
+{
+  "dataset": "CIFAR-10",
+  "mode": "full data study",
+  "training": "ImageNet backbones frozen; linear 10-class heads trained only on base split",
+  "splits": {
+    "base": 40000,
+    "controller": 5000,
+    "validation": 5000,
+    "test": 10000
+  },
+  "seed": 42,
+  "models": [
+    {
+      "name": "MobileNetV3-Small",
+      "weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+      "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+    },
+    {
+      "name": "ResNet18",
+      "weights": "ResNet18_Weights.IMAGENET1K_V1",
+      "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+    },
+    {
+      "name": "EfficientNet-B0",
+      "weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BICUBIC\n)"
+    }
+  ],
+  "cost_model": "Per-model median single-image wall time including transform, host/device transfer, backbone and head; fixed during policy training",
+  "model_cost_ms": [
+    5.24094600000069,
+    3.1553254999963087,
+    8.16297599999416
+  ],
+  "controller_reward": "log p(true label) - lambda * queried model cost / full model cost",
+  "first_model": "MobileNetV3-Small",
+  "selected_policy": {
+    "method": "RL",
+    "accuracy": 0.9244,
+    "nll": 0.26096950054537793,
+    "ece": 0.03267966658363505,
+    "calls": 2.1006,
+    "count": 5000,
+    "estimated_model_ms": 10.295113273195948,
+    "cost_fraction": 0.6217138353177851,
+    "lambda": 0.1,
+    "seed": 31
+  },
+  "confidence_threshold": 0.7872413793103448,
+  "full_validation_accuracy": 0.925,
+  "validation_single_accuracy": {
+    "MobileNetV3-Small": 0.8792,
+    "ResNet18": 0.8306,
+    "EfficientNet-B0": 0.901
+  },
+  "policy_sensitivity": [
+    {
+      "method": "RL",
+      "accuracy": 0.9193,
+      "nll": 0.27305442762947935,
+      "ece": 0.043709504197806164,
+      "calls": 3.0,
+      "count": 10000,
+      "estimated_model_ms": 16.559247499991155,
+      "cost_fraction": 0.9999999999999998,
+      "lambda": 0.0,
+      "seed": 7
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9194,
+      "nll": 0.2633933687031227,
+      "ece": 0.03138894902039671,
+      "calls": 2.7083,
+      "count": 10000,
+      "estimated_model_ms": 15.638839051642234,
+      "cost_fraction": 0.9444172539634174,
+      "lambda": 0.0,
+      "seed": 19
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9193,
+      "nll": 0.26680445744356507,
+      "ece": 0.032968181393355674,
+      "calls": 2.7738,
+      "count": 10000,
+      "estimated_model_ms": 15.845512871891994,
+      "cost_fraction": 0.9568981242595991,
+      "lambda": 0.0,
+      "seed": 31
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9168,
+      "nll": 0.2811432478287401,
+      "ece": 0.02807864756108687,
+      "calls": 1.9627,
+      "count": 10000,
+      "estimated_model_ms": 10.76637862724607,
+      "cost_fraction": 0.6501731813146593,
+      "lambda": 0.1,
+      "seed": 7
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9174,
+      "nll": 0.2743205373308592,
+      "ece": 0.02409801897729229,
+      "calls": 2.0371,
+      "count": 10000,
+      "estimated_model_ms": 11.354174204695642,
+      "cost_fraction": 0.6856696963253738,
+      "lambda": 0.1,
+      "seed": 19
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9179,
+      "nll": 0.2798185629258006,
+      "ece": 0.032464439999274286,
+      "calls": 2.1174,
+      "count": 10000,
+      "estimated_model_ms": 10.424739794245854,
+      "cost_fraction": 0.6295418794997429,
+      "lambda": 0.1,
+      "seed": 31
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9061,
+      "nll": 0.31357355969434086,
+      "ece": 0.02296909360411134,
+      "calls": 1.497,
+      "count": 10000,
+      "estimated_model_ms": 7.347965967298625,
+      "cost_fraction": 0.4437379154640057,
+      "lambda": 0.3,
+      "seed": 7
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9083,
+      "nll": 0.31402557996401254,
+      "ece": 0.028055970157047992,
+      "calls": 1.4773,
+      "count": 10000,
+      "estimated_model_ms": 7.343894800748673,
+      "cost_fraction": 0.4434920609014748,
+      "lambda": 0.3,
+      "seed": 19
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9018,
+      "nll": 0.3273192318724719,
+      "ece": 0.023429523562066908,
+      "calls": 1.3685,
+      "count": 10000,
+      "estimated_model_ms": 6.7206677233991945,
+      "cost_fraction": 0.4058558653346285,
+      "lambda": 0.3,
+      "seed": 31
+    }
+  ],
+  "rl_minus_full_accuracy_bootstrap_95ci": [
+    -0.0025,
+    -0.0003
+  ],
+  "configuration": {
+    "batch_size": 512,
+    "workers": 8,
+    "threads": 4,
+    "head_epochs": 80,
+    "policy_steps": 1500,
+    "fp32_precision": "ieee",
+    "probability_normalization": "float64 row sum"
+  },
+  "selection": "Validation accuracy within 1 percentage point of full ensemble, then minimum estimated cost, then NLL; otherwise highest validation accuracy",
+  "validation_selected_single": "EfficientNet-B0",
+  "test": [
+    {
+      "method": "MobileNetV3-Small",
+      "accuracy": 0.873,
+      "nll": 0.39772931726037464,
+      "ece": 0.03947872124009659,
+      "calls": 1.0,
+      "count": 10000,
+      "estimated_model_ms": 5.24094600000069,
+      "cost_fraction": 0.3164966282437344
+    },
+    {
+      "method": "ResNet18",
+      "accuracy": 0.8311,
+      "nll": 0.5740710702752644,
+      "ece": 0.07508554350590388,
+      "calls": 1.0,
+      "count": 10000,
+      "estimated_model_ms": 3.1553254999963087,
+      "cost_fraction": 0.19054763810964195
+    },
+    {
+      "method": "EfficientNet-B0",
+      "accuracy": 0.895,
+      "nll": 0.6970737721497108,
+      "ece": 0.08028247743159106,
+      "calls": 1.0,
+      "count": 10000,
+      "estimated_model_ms": 8.16297599999416,
+      "cost_fraction": 0.49295573364662365
+    },
+    {
+      "method": "Uniform ensemble",
+      "accuracy": 0.9193,
+      "nll": 0.27305442762947935,
+      "ece": 0.043709504197806164,
+      "calls": 3.0,
+      "count": 10000,
+      "estimated_model_ms": 16.559247499991155,
+      "cost_fraction": 0.9999999999999998
+    },
+    {
+      "method": "RL controller",
+      "accuracy": 0.9179,
+      "nll": 0.2798185629258006,
+      "ece": 0.032464439999274286,
+      "calls": 2.1174,
+      "count": 10000,
+      "estimated_model_ms": 10.424739794245854,
+      "cost_fraction": 0.6295418794997429
+    },
+    {
+      "method": "Confidence rule",
+      "accuracy": 0.9072,
+      "nll": 0.34171856435153325,
+      "ece": 0.03658013792106227,
+      "calls": 1.3095,
+      "count": 10000,
+      "estimated_model_ms": 6.915585721949248,
+      "cost_fraction": 0.41762681075652386
+    }
+  ],
+  "live_timing": {
+    "RL controller": {
+      "median_ms": 9.21695950000867,
+      "p95_ms": 18.06537724999728,
+      "n": 128
+    },
+    "Uniform ensemble": {
+      "median_ms": 16.94966200000181,
+      "p95_ms": 19.000427000000993,
+      "n": 128
+    },
+    "Validation-selected single": {
+      "median_ms": 8.223992499992505,
+      "p95_ms": 9.858348099999146,
+      "n": 128
+    }
+  },
+  "timing_limits": "128 images, one ordered pass, no latency confidence interval; cost proxy excludes controller overhead; live timing includes controller overhead",
+  "device": "cuda",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.14.1+cu130",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "seconds": 112.81855034828186,
+  "checks": [
+    "Training splits disjoint",
+    "Official test split stays separate",
+    "Live lazy predictions match cached simulator on 128 test images"
+  ],
+  "limitations": [
+    "One data split; quick mode uses one controller seed",
+    "Frozen-feature transfer learning, not backbone fine-tuning",
+    "No claim of a superior accuracy-cost frontier",
+    "Costs depend on this hardware"
+  ]
+}

@@ -76,6 +76,14 @@ def main():
     if reference is None:
         reference = summary.get('validation_uniform_accuracy')
     if reference is not None:
+        with np.load(folder / 'validation_probabilities.npz') as validation:
+            vp, vy = validation['probabilities'], validation['labels']
+        require(vp.shape == (len(splits['validation']), 3, 10), 'Wrong validation prediction shape')
+        np.testing.assert_allclose(vp.sum(2), 1, atol=1e-10)
+        np.testing.assert_allclose(reference, np.mean(vp.mean(1).argmax(1) == vy), atol=1e-12)
+        single_accuracies = [float(np.mean(vp[:, j].argmax(1) == vy)) for j in range(3)]
+        selected_single = max(range(3), key=lambda j: (single_accuracies[j], -costs[j]))
+        require(summary['validation_selected_single'] == summary['models'][selected_single]['name'], 'Single classifier selection mismatch')
         eligible = [r for r in candidates if r['accuracy'] >= reference - .01]
         chosen = min(eligible, key=lambda r: (r['cost_fraction'], r['nll'])) if eligible else min(
             candidates, key=lambda r: (-r['accuracy'], r['cost_fraction']))
@@ -116,7 +124,7 @@ def main():
     np.testing.assert_array_equal(core.state(p, observed_mask), core.state(perturbed, observed_mask))
     print(json.dumps({'status': 'PASS', 'test_samples': len(p), 'rl_accuracy': rl['accuracy'],
                       'mean_calls': rl['calls'], 'validation_selection_reference_saved': reference is not None,
-                      'boundary': 'Saved artifacts validated; GPU execution and source-label provenance require the notebook.'}))
+                      'boundary': 'Saved artifacts validated; remote execution and data provenance require separate execution evidence.'}))
     if reference is None:
         print('LIMIT: Full validation selection eligibility cannot be reconstructed: ensemble validation accuracy was not saved.')
 

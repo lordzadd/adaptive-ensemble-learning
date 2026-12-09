@@ -1,111 +1,162 @@
-# Answers to the six feedback questions
+# Answers to the six instructor questions
 
-Response to feedback on the latest supplied proposal, _ML_proposal_-1.pdf.
+These answers address the latest supplied proposal, `_ML_proposal_-1.pdf`. They describe the corrected implementation and completed full CIFAR-10 run.
 
-The feedback identifies valid gaps. The corrected formulation below resolves the inference-order and stopping issues. The delivered code implements a measured digits pilot.
+The full experiment ran on a Modal NVIDIA H100. It trains classification heads and the controller while keeping ImageNet backbones frozen.
 
-Large pretrained-model experiments, heterogeneous-cost training, and broader ablations remain future work. No result below comes from the unrelated DoorDash repository.
+## 1. Does the controller already pay for every classifier?
 
-## 1. Does the original controller already pay the full cost?
+Yes, the original equations have this problem. Equations (3)-(5) require all predictions before selecting classifiers. That order cannot save base-model inference cost.
 
-Yes. Equations (3)-(5) require all model probabilities before the selection decision. That formulation cannot save base-model inference cost. Sparse weights only reduce the final combination step.
+The implementation changes the order. MobileNetV3-Small runs first. The controller then chooses STOP or one unused classifier. A query runs that classifier before the next decision.
 
-The revised controller observes only predictions from queried models. Unqueried probability slots contain zeros and have an explicit missing-model mask. Entropy uses observed probabilities. Disagreement compares only observed classifiers.
+The state contains only observed predictions. Missing predictions have zero values and an explicit mask. Uncertainty and disagreement use only observed outputs.
 
-The episode begins with one designated classifier. Its cost counts toward the total. A later query executes one unused model. STOP returns the current aggregate.
+Offline training caches predictions for speed. The training environment hides unrequested entries. Actual inference runs only selected models.
 
-Offline training can cache frozen-model predictions. The environment still hides unqueried cache entries. At inference, the lazy execution path computes only the selected models.
-
-Implemented evidence: a unit test changes every hidden prediction and confirms that the state stays identical. Another test makes skipped models raise an error. Early stopping never calls them. The actual lazy path matches the cached simulator on 120 test images across three runs.
+The first classifier counts toward the cost. Live predictions and query masks match the cached simulator on 128 test images. The consistency check keeps its original numerical tolerance.
 
 ## 2. Is this sequential RL, or a contextual bandit?
 
-The original formulation is a single decision from complete model outputs. It more closely describes stochastic aggregation or contextual gating. Sequential RL needs explicit actions, observations, transitions, and termination.
+The original one-shot selection resembles contextual gating. Sequential RL requires decisions that change the information available for later decisions.
 
-Let x be the fixed image. Let S_t contain the models already queried. Let O_t contain their indexed probability vectors. Let b_t be the remaining budget.
+The corrected process has these elements:
 
-The environment state is z_t = (x, S_t, O_t, b_t). The controller observes h_t = (S_t, O_t, b_t). It does not observe unqueried outputs.
+| Element | Implementation |
+|---|---|
+| State | Observed probability vectors, queried-model mask, uncertainty, disagreement, and fraction of models used |
+| Action | STOP, or query one unused classifier |
+| Transition | Run the selected classifier and add its output to the observed state |
+| Termination | STOP or exhaustion of the three classifiers |
+| Final prediction | Average the probability vectors from queried classifiers |
+| Training reward | Correct-class log probability minus normalized model cost |
 
-The action set contains STOP and each unused classifier j whose cost fits the remaining budget. A query returns p_j = f_j(x). The transition adds j to S_t, adds (j, p_j) to O_t, and subtracts c_j from b_t. STOP enters an absorbing terminal state.
+For an image x, let S_t contain the queried models. Let O_t contain their indexed predictions.
 
-The final distribution averages the queried probabilities in the implemented pilot. A future learned aggregation head must use only O_t. Labels enter the training reward, never the policy input.
+A query j returns p_j = f_j(x). The transition sets S_(t+1) = S_t union {j} and adds (j, p_j) to O_t.
 
-This is a finite-horizon sequential information-acquisition problem. The hidden image and unseen outputs make a partially observed formulation natural. An arbitrary compressed state is not automatically Markov. The pilot keeps each observed vector and its mask, plus summary features.
+STOP returns the current average. Test labels never enter the state. Labels supply the reward during controller training only.
 
-RL is plausible when a query changes the information used to choose the next action. It is not necessarily the best method. A confidence cascade, supervised stopping rule, or a small fixed subset may perform better. The pilot compares a confidence rule and individual classifiers. Its best individual MLP exceeds the selected RL policy.
+This is sequential information acquisition. A query can change both the final prediction and the next action. A one-shot router lacks this feedback.
 
-## 3. Do all classifiers have equal cost?
+RL is suitable to test, but its superiority is not established. A partially observed formulation is natural because unused model outputs remain hidden.
 
-The proposal uses |S| / N. This is a model-call penalty and treats each classifier as one equal-cost unit. The pilot keeps this proxy explicitly. It does not claim that all architectures have equal latency.
+The experiment compares RL with a confidence rule, individual classifiers, and the full ensemble. A later audit adds validation-selected fixed subsets.
 
-For heterogeneous models, use the objective R = log p_S(y | x) - lambda * C_total / C_full.
+A supervised stopping baseline and matched-budget comparisons remain useful. These tests could show whether a simpler method works as well.
 
-Here C_total = sum of c_j over queried models + controller cost + shared preprocessing cost. C_full uses the same device, precision, batch size, and preprocessing convention.
+## 3. Does the penalty assume equal model costs?
 
-An equivalent sequential reward charges -lambda * c_j / C_full after each query. STOP supplies log p_S(y | x). The initial classifier and all controller work must also count.
+The original model-count penalty does. The digits pilot retains that equal-cost proxy. The full CIFAR experiment uses a separate measured cost for each classifier.
 
-Use measured latency or energy for the deployment objective. FLOPs can provide a device-independent secondary measure. Model-call count alone cannot compare architectures fairly.
+The implemented reward is:
 
-The delivered experiment measures actual end-to-end prediction latency separately, including the controller. It does not yet train with heterogeneous latency penalties or an explicit remaining-budget feature.
+`R = log p_S(y | x) - lambda * sum(c_j for j in S) / sum(c_j for all j)`
 
-## 4. How can the number of selected models vary?
+Here p_S is the average prediction from queried classifiers. Each c_j is a median single-image time measured on the H100.
 
-A fixed k does not vary with the image. Moreover, |S| = k makes the original count penalty constant. The revised sequential policy removes fixed top-k from the stopping mechanism.
+| Classifier | Fixed cost |
+|---|---:|
+| MobileNetV3-Small | 5.241 ms |
+| ResNet18 | 3.155 ms |
+| EfficientNet-B0 | 8.163 ms |
 
-The policy chooses STOP after any observed prediction. Otherwise, it selects an unused classifier. Exhausting the model set or the budget forces termination. The selected count becomes K(x) = |S_T(x)|.
+Each model measurement includes its image transform, device transfer, backbone, and head. The initial MobileNet cost also counts.
 
-If top-k remains in a future aggregation head, it selects weights among already queried models. It cannot serve as evidence of saved inference.
+This reward uses a cost estimate. It excludes controller overhead. Separate live timings include that overhead and execute only selected classifiers.
 
-The selected policy uses one classifier for 274 test images, two for 78, and three for eight. Its mean is 1.261 calls. The validation demo shows both an early stop and a second-model query.
+The experiment has a soft cost penalty. It does not implement a hard deadline, remaining-budget state, or energy measurement.
 
-## 5. Which datasets, architectures, and data splits?
+## 4. How can the number of models vary if top-k is fixed?
 
-Repository update: the reduced CIFAR-10 extension completed on a Colab Tesla T4. It trains linear heads on frozen ImageNet features. This differs from the full fine-tuning plan below. The run uses 2,000 base, 800 controller, 400 validation, and 800 test images. It reaches 87.00% RL accuracy and 87.50% full-ensemble accuracy. See [verified results](CIFAR_RESULTS.md) and [execution evidence](EXECUTION.md). The full-data study remains unrun.
+A fixed k cannot express variable stopping. It also makes a model-count penalty constant.
 
-Completed pilot: scikit-learn digits, with 1,797 grayscale 8-by-8 images and ten classes. The classifiers are logistic regression and three MLPs: 32 hidden units, 64 hidden units, and 128 then 64 hidden units.
+The implementation replaces fixed top-k selection with STOP. After each observed prediction, the controller can stop or request an unused model.
 
-The base classifiers train on 898 images and then remain frozen. The policy trains on 359 different images. Validation uses 180 images. The final test uses 360 images. All splits are stratified and disjoint.
+The number of queries therefore depends on the image. Exhausting the three classifiers also ends the process.
 
-The pilot uses REINFORCE with a 32-unit hidden layer. It tests lambda values 0, 0.05, 0.15, and 0.30, with seeds 7, 19, and 31. Validation selects settings before final testing.
+| Number of classifiers | Test images |
+|---|---:|
+| One | 2,137 |
+| Two | 4,552 |
+| Three | 3,311 |
 
-These classifiers are pretrained relative to the controller, but they are not externally pretrained large vision models. The slides label every result as a digits pilot.
+The mean is 2.1174 classifiers per image. These counts come from the saved traces for all 10,000 test images.
 
-Specified follow-up, not executed: CIFAR-10, which has 50,000 training images and 10,000 official test images. Split the training images into 40,000 base-model examples, 5,000 policy examples, and 5,000 validation examples.
+The system uses uniform averaging over queried predictions. It does not learn a separate top-k aggregation layer.
 
-Use TorchVision MobileNetV3-Small, ResNet-18, and EfficientNet-B0 with explicit, pinned ImageNet weight versions. Replace their heads with ten-class heads. Fine-tune only on the base-model split. Then freeze the models before policy training.
+## 5. Which datasets, architectures, and splits are used?
 
-Follow each weight version's documented preprocessing. Include preprocessing in cost measurements. Record image resolution and model-specific transforms. Keep the official test set untouched until all settings are fixed. Repeat training with several seeds.
+The completed main experiment uses CIFAR-10. It assigns all 50,000 training images and all 10,000 official test images to separate roles.
 
-## 6. How should we evaluate the quality-cost trade-off?
+| Role | Images | Use |
+|---|---:|---|
+| Base | 40,000 | Train classification heads |
+| Controller | 5,000 | Train the selection policy |
+| Validation | 5,000 | Select settings and baselines |
+| Test | 10,000 | Measure final performance |
 
-Report accuracy versus measured cost over a sweep of lambda or hard budgets. Include all individual models and simple cascades on the same plot. Identify nondominated points rather than declaring one method best from a single average.
+The classifiers are TorchVision MobileNetV3-Small, ResNet18, and EfficientNet-B0. All use pinned `IMAGENET1K_V1` weights and their matching transforms.
 
-Compare accuracy at matched cost. Compare cost at a fixed, prespecified accuracy tolerance. Report negative log likelihood and calibration error. Include median and p95 latency, controller overhead, and the distribution of selected model counts.
+The image transforms produce 224-by-224 inputs. The model metadata records each resize, interpolation, and normalization setting.
 
-Report confidence intervals and results across training seeds. Separate random training variation from test-set sampling uncertainty. The current paired bootstrap interval covers the fixed test predictions only.
+The backbones stay frozen. Linear ten-class heads train for 80 epochs. This is frozen-feature transfer learning, not end-to-end fine-tuning.
 
-Test corruptions and report model selections by class and difficulty. Remove state features or fix the query order in ablations. Add a supervised stopping baseline before claiming that reinforcement learning is necessary.
+REINFORCE trains a controller with 32 hidden units for 1,500 steps. Cost weights are 0, 0.1, and 0.3. Each uses seeds 7, 19, and 31.
 
-Completed evidence: the selected RL policy obtains 96.94% accuracy with 1.26 calls. Uniform averaging obtains 97.22% with four calls. Call count falls by 68.5%, while accuracy falls by 0.28 percentage points.
+Validation chooses an eligible policy within one percentage point of ensemble accuracy. It then minimizes estimated cost, followed by negative log likelihood.
 
-The paired bootstrap interval for the accuracy difference is -0.83 to 0.00 percentage points. The test has only 360 images. This interval does not prove equivalence or general superiority.
+If no candidate qualifies, selection uses the highest validation accuracy. The chosen policy uses cost weight 0.1 and seed 31.
 
-The 64-unit MLP obtains 97.50% accuracy with one call and lower measured latency. It dominates the selected RL policy on this split. The correct conclusion is that sequential execution works, while a superior RL trade-off remains unproven.
+Validation also selects EfficientNet-B0 as the single-model baseline and tunes the confidence threshold. Main-run choices precede final test scoring.
 
-## Sources
+The later static-subset audit uses the saved validation predictions to choose its subset. The test results do not choose that subset.
 
-Supplied proposal: _ML_proposal_-1.pdf, pages 1-2. Team: Khiem Tran, Ram Iyer, Anubhab LNU, Ritvik Sharma.
+The earlier digits and reduced CIFAR runs remain separate historical evidence. No result uses the unrelated DoorDash repository.
 
-Digits data and documentation: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html
+## 6. How do we evaluate the accuracy-cost trade-off?
 
-REINFORCE: Williams (1992), https://doi.org/10.1007/BF00992696
+The report includes accuracy-cost points, individual classifiers, the full ensemble, a confidence rule, and a fixed-subset baseline.
 
-Deep ensembles: Lakshminarayanan, Pritzel, and Blundell (2017), https://proceedings.neurips.cc/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html
+It also includes negative log likelihood, calibration error, model-count distributions, and median and p95 live latency. Nine controller settings provide sensitivity results.
 
-Related early-exit work: Xia and Bouganis (ICCV 2023), https://arxiv.org/abs/2303.08010
+| Method | Test accuracy | Estimated model time |
+|---|---:|---:|
+| Full ensemble | 91.93% | 16.559 ms |
+| RL controller | 91.79% | 10.425 ms |
+| Selected single model | 89.50% | 8.163 ms |
+| Confidence rule | 90.72% | 6.916 ms |
+| Selected static subset | 91.17% | 11.318 ms |
 
-CIFAR-10: https://www.cs.toronto.edu/~kriz/cifar.html
+RL reduces estimated model cost by 37.0% against the full ensemble. Accuracy falls by 0.14 percentage points, or 14 additional errors.
 
-Pretrained models: https://docs.pytorch.org/vision/stable/models.html
+The paired 95% bootstrap interval for RL minus ensemble accuracy is -0.25 to -0.03 percentage points. It uses 3,000 resamples of fixed predictions.
 
-All pilot figures: adaptive_ensemble/results/summary.json and test_metrics.csv.
+This interval does not prove equal accuracy. It also does not measure uncertainty from retraining or new data splits.
+
+RL gains 2.29 percentage points over EfficientNet-B0 at higher estimated cost. The confidence rule is cheaper than RL, with lower accuracy.
+
+The static subset uses ResNet18 and EfficientNet-B0. RL improves its accuracy by 0.62 percentage points and lowers estimated cost by about 7.9%.
+
+That subset comparison is an additional analysis after the main run. Validation alone selects among seven nonempty subsets. No live subset timing was collected.
+
+Live median latency is 9.217 ms for RL and 16.950 ms for the ensemble. The p95 values are 18.065 ms and 19.000 ms.
+
+These timings use one ordered pass on 128 images. They include controller work, but cannot establish a reliable deployment speed ranking.
+
+The supported conclusion is that sequential execution reduces estimated model work with a small measured accuracy loss. It improves on some simpler comparisons.
+
+The study does not establish that RL gives the best possible trade-off. Repeated splits, matched budgets, stronger stopping rules, and repeated timing remain useful.
+
+## Evidence and sources
+
+- [Full results and limits](FULL_RESULTS.md)
+- [Exact full-run summary](../cifar_full_results/summary.json)
+- [Per-image predictions and query traces](../cifar_full_results/test_predictions.csv)
+- [Static-subset audit](../cifar_full_results/static_subset_analysis.json)
+- [Remote execution manifest](../cifar_full_results/execution_manifest.json)
+- [H100 precision repair](H100_PRECISION_FIX.md)
+- [Latest supplied proposal](../proposal/_ML_proposal_-1.pdf)
+- [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html)
+- [TorchVision model documentation](https://docs.pytorch.org/vision/stable/models.html)
+- [REINFORCE: Williams, 1992](https://doi.org/10.1007/BF00992696)

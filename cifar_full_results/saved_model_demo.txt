@@ -1,0 +1,25 @@
+{
+  "source": "CIFAR-10 official test index 0",
+  "true_label": "cat",
+  "predicted_label": "cat",
+  "confidence": 0.8828217609694073,
+  "models_called": [
+    "MobileNetV3-Small",
+    "ResNet18"
+  ],
+  "number_of_calls": 2,
+  "probabilities": {
+    "airplane": 5.877234144371928e-07,
+    "automobile": 4.636591012936158e-06,
+    "bird": 0.027024836755550175,
+    "cat": 0.8828217609694073,
+    "deer": 2.356476279220716e-05,
+    "dog": 0.09003120083213076,
+    "frog": 8.645630788282094e-05,
+    "horse": 3.394103208966457e-06,
+    "ship": 2.7709091051289276e-06,
+    "truck": 7.910454952509282e-07
+  },
+  "device": "cuda",
+  "execution": "Live lazy inference; only queried backbones run"
+}

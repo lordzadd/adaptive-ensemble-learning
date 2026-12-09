@@ -1,6 +1,8 @@
-# GPU execution evidence
+# Historical Colab GPU execution evidence
 
 Date: 8 December 2026, Pacific time.
+
+This page records the earlier reduced T4 run. The completed full H100 run has a separate [report](FULL_RESULTS.md) and [execution manifest](../cifar_full_results/execution_manifest.json).
 
 - Backend: colabctl API, standard T4 GPU.
 - GPU: Tesla T4. PyTorch: 2.14.1+cu130.

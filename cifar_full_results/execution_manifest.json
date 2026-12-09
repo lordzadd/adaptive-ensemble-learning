@@ -1,0 +1,36 @@
+{
+  "provider": "Modal",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "python": "3.13.18",
+  "command": [
+    "cifar_experiment.py",
+    "--output",
+    "/cache/runs/full-20261208-02",
+    "--data",
+    "/cache/data",
+    "--device",
+    "cuda",
+    "--batch-size",
+    "512",
+    "--workers",
+    "8",
+    "--threads",
+    "4",
+    "--timing-images",
+    "128"
+  ],
+  "source_sha256": {
+    "experiment.py": "46d24755612c440c62a535d6f6bebe7f17dfa8976992560f527c90cb28557519",
+    "cifar_experiment.py": "c6743bff513bca1031ce2077b3eb3b4194bfa4c6bce3b76bd959e7f99b652441",
+    "cifar_demo.py": "b58cff261a4db7f64ef802b862328b3c90bfa5292c7176966fb35aed80a3c778"
+  },
+  "started_epoch": 1796779800.9248593,
+  "finished_epoch": 1796779916.6258366,
+  "wall_seconds": 115.70097780227661,
+  "modal_task_id": "ta-01M9C6QPS5RJEXYW0Z9TG050JR",
+  "status": "completed",
+  "fp32_precision": "ieee",
+  "saved_model_demo": "Checkpoint loading and actual lazy inference completed."
+}

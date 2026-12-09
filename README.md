@@ -1,148 +1,146 @@
 # Adaptive Ensemble Learning
 
-Sequential classifier selection with reinforcement learning and an explicit **STOP** action.
+The full CIFAR-10 experiment is complete on a **Modal NVIDIA H100**. The controller decides whether to stop or run another image classifier.
 
-The controller observes only classifiers that it has already queried. It can request another classifier or return the current prediction. This fixes the circular inference dependency in the supplied proposal.
+It sees only predictions from classifiers that have already run. This removes the circular cost problem in the original proposal.
 
-**Status:** the digits pilot and a reduced CIFAR-10 experiment are trained and measured. The CIFAR run completed on a Colab Tesla T4. The full CIFAR study remains unrun. The original presentation reports the verified digits snapshot.
+**Main result:** RL reaches **91.79%** accuracy on all **10,000** official test images. Running all three classifiers reaches **91.93%**. RL reduces estimated model cost by **37.0%**, with a **0.14 percentage-point** accuracy loss.
 
-**New GPU result:** the CIFAR controller reaches 87.00% accuracy on 800 held-out images, using 1.524 classifiers on average. The full ensemble reaches 87.50%. Estimated model cost falls by 45.2%. EfficientNet alone also reaches 87.00% with lower estimated cost. This is evidence for conditional execution, not general superiority.
-
-- [Executed GPU notebook](notebooks/CIFAR10_Executed.ipynb)
-- [CIFAR results and limitations](docs/CIFAR_RESULTS.md)
-- [GPU execution evidence](docs/EXECUTION.md)
+All 60,000 CIFAR-10 images have defined training, validation, or test roles. The ImageNet backbones stay frozen. We train the classification heads and controller.
 
 ## Start here
 
-- [Presentation with speaker notes](presentation/Adaptive_Ensemble_Presentation_Final.pptx)
-- [Presentation PDF](presentation/Adaptive_Ensemble_Presentation_Final.pdf)
-- [Ten-minute script](presentation/Speaker_Script.pdf)
-- [Answers to the six instructor questions](docs/REVIEWER_RESPONSES.md)
+- [Final presentation with speaker notes](presentation/Adaptive_Ensemble_CIFAR_Full_Final.pptx)
+- [Final presentation PDF](presentation/Adaptive_Ensemble_CIFAR_Full_Final.pdf)
+- [Ten-minute script PDF](presentation/Speaker_Script_CIFAR_Full.pdf)
+- [Editable ten-minute script](presentation/Speaker_Script_CIFAR_Full.md)
+- [Answers to all six instructor questions](docs/REVIEWER_RESPONSES.md)
+- [Full results and limitations](docs/FULL_RESULTS.md)
+- [Connection to LLM cascades and mixture of experts](docs/LLM_CONNECTIONS.md)
 - [Method and mathematical formulation](docs/METHOD.md)
-- [Measured results and limitations](docs/RESULTS.md)
 
-## Main result
+## Full CIFAR-10 result
 
-| Method | Test accuracy | Mean classifier calls | Median latency |
+| Method | Test accuracy | Mean model calls | Estimated model time |
 |---|---:|---:|---:|
-| Uniform ensemble | 97.22% | 4.000 | 0.271 ms |
-| Sequential RL | 96.94% | 1.261 | 0.122 ms |
-| MLP with 64 hidden units | **97.50%** | **1.000** | **0.065 ms** |
+| Three-model ensemble | 91.93% | 3.000 | 16.559 ms |
+| Sequential RL | 91.79% | 2.117 | 10.425 ms |
+| Validation-selected single: EfficientNet-B0 | 89.50% | 1.000 | 8.163 ms |
+| Confidence stopping rule | 90.72% | 1.310 | 6.916 ms |
+| Validation-selected static subset | 91.17% | 2.000 | 11.318 ms |
 
-RL uses **68.5% fewer calls** than the full ensemble. It makes one additional error among 360 test images.
+RL gains 2.29 percentage points over EfficientNet-B0, at higher estimated cost. The confidence rule offers lower cost and lower accuracy.
 
-**The best individual model outperforms RL on this split.** The experiment demonstrates conditional execution. It does not establish that RL gives the best accuracy-cost trade-off.
+The static subset uses ResNet18 and EfficientNet-B0. This additional audit ran after the main experiment. Validation alone selected the subset. It has no live timing measurement.
 
-Latency comes from the local Mac experiment. Model-call count is an equal-cost proxy. It is not a direct FLOP or energy measure.
+Estimated cost sums fixed model times and excludes controller overhead. Separate live measurements include the controller. Those measurements cover 128 images in one ordered pass.
 
-## Run the delivered digits pilot
+The paired 95% interval for RL minus ensemble accuracy is **-0.25 to -0.03 percentage points**. It uses fixed test predictions. It does not prove accuracy equivalence or capture variation across retraining.
 
-Use Python 3.12 or newer for the pinned environment. Create an isolated environment before installing dependencies.
+## Reproduce the full GPU experiment
+
+Use the existing Modal profile, or configure your own profile. Install the runner in an isolated Python environment.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python -m pip install -r requirements-modal.txt
+modal run modal_full.py::main --output-directory cifar_reproduction
+```
+
+The runner builds the pinned remote environment and downloads the public dataset and model weights. It uses an H100 GPU. It does not send local API keys into the container.
+
+The runner refuses to replace existing output folders or `../output/Modal_Full_CIFAR_Artifacts.zip`. Preserve existing artifacts before a new run.
+
+The verified run took 115.7 seconds inside the warmed Modal function, including checkpoint inference. Cold setup and the earlier diagnostic run add time.
+
+The full protocol uses 40,000 images for head training, 5,000 for controller training, and 5,000 for validation. Testing uses all 10,000 official test images.
+
+The classifiers use pinned ImageNet MobileNetV3-Small, ResNet18, and EfficientNet-B0 weights. Their feature extractors remain frozen. Each linear classification head trains for 80 epochs.
+
+REINFORCE trains a 32-unit controller for 1,500 steps. Cost weights are 0, 0.1, and 0.3, with seeds 7, 19, and 31.
+
+Validation chooses a policy within one percentage point of ensemble accuracy. It then minimizes estimated cost, followed by negative log likelihood. The selected policy uses cost weight 0.1 and seed 31.
+
+Read the [execution manifest](cifar_full_results/execution_manifest.json) for software versions, hardware, commands, and source hashes. The [precision repair](docs/H100_PRECISION_FIX.md) explains the H100 consistency failure and verified fix.
+
+## Run saved inference or validate artifacts
+
+Install the inference dependencies in a compatible PyTorch environment:
+
+```bash
+python -m pip install -r requirements-cifar.txt
+python cifar_demo.py --artifacts cifar_full_results --index 0
+python cifar_demo.py --artifacts cifar_full_results --image example.jpg --device cpu
+```
+
+TorchVision downloads the pinned backbone weights. The repository supplies the trained heads and controller weights.
+
+Run the artifact checks without a GPU:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m unittest discover -v
+python scripts/validate_cifar_results.py --artifacts cifar_results
+python scripts/validate_cifar_results.py --artifacts cifar_full_results
+```
+
+To run the full experiment on your own GPU:
+
+```bash
+python cifar_experiment.py --output cifar_reproduction
+```
+
+This command writes generated files into the output folder. Use a new folder to preserve the delivered results.
+
+## Earlier experiments
+
+The [digits results](docs/RESULTS.md) and [reduced CIFAR results](docs/CIFAR_RESULTS.md) remain separate historical evidence. The original digits slides are also retained.
+
+The [executed Colab notebook](notebooks/CIFAR10_Executed.ipynb) records the reduced T4 run. The [Colab starter notebook](notebooks/CIFAR10_Colab.ipynb) contains its own source snapshot.
+
+To run the saved digits demonstration:
+
+```bash
 python -m pip install -r requirements.txt
-python -m unittest -v test_controller.py
-python -m unittest discover -s tests -v
 python demo.py --index 25
 python demo.py --index 187
 ```
 
-The saved models support both demos without retraining. The first example stops after one classifier. The second queries another classifier.
-
-To reproduce the experiment:
-
-```bash
-python experiment.py
-```
-
-**This command replaces the generated digits results and model files.** Preserve the delivered snapshot before retraining. The delivered run takes about 15 seconds after installation on the tested Mac. Runtime varies by machine.
-
-The dataset ships with scikit-learn. No external dataset download is required for this pilot.
-
-## Run the CIFAR-10 extension
-
-Open [the self-contained Colab notebook](notebooks/CIFAR10_Colab.ipynb) to use a GPU. Its source cells include the project code. It needs no GitHub token.
-
-Install the additional dependencies in a compatible PyTorch environment. Colab with a GPU is recommended for this experiment.
-
-```bash
-python -m pip install -r requirements-cifar.txt
-python cifar_experiment.py --quick --output cifar_results
-```
-
-The quick run is a reduced experiment for checking the complete workflow. Use the full run for the specified split sizes:
-
-```bash
-python cifar_experiment.py --output cifar_results_full
-```
-
-The extension uses ImageNet-pretrained MobileNetV3-Small, ResNet-18, and EfficientNet-B0. Their feature extractors remain frozen. Linear classification heads train on the base-model split. This is frozen-feature transfer learning, not end-to-end fine-tuning.
-
-The full protocol uses 40,000 base-model examples, 5,000 controller examples, and 5,000 validation examples. Evaluation uses the 10,000 official test images. The quick mode uses smaller disjoint subsets. Read its generated metadata for the actual sizes and settings.
-
-After training, run actual conditional inference from saved heads and controller weights:
-
-```bash
-python cifar_demo.py --artifacts cifar_results --index 0
-python cifar_demo.py --artifacts cifar_results --image example.jpg --device cpu
-```
-
-Validate downloaded results without a GPU:
-
-```bash
-python scripts/validate_cifar_results.py --artifacts cifar_results
-```
-
-Downloads, model loading, and feature extraction add runtime. A quick run does not establish full-dataset performance. An unexecuted notebook or allocated GPU does not establish training success.
+To retrain the digits pilot, run `python experiment.py`. This replaces its generated results and models.
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
-| `experiment.py` | Digits training, policy selection, baselines, timing, and evaluation |
-| `cifar_experiment.py` | CIFAR-10 frozen-feature training and sequential selection |
-| `demo.py` | Actual lazy inference with the saved digits models |
-| `test_controller.py`, `tests/` | Behavioral and integrity checks |
-| `Analysis_Notebook.ipynb` | Digits results and reproduction commands |
-| `results/` | Delivered digits measurements and data split indices |
-| `models/` | Delivered digits classifiers and controller parameters |
-| `docs/` | Method, results, and response to instructor feedback |
-| `presentation/` | Slides, script, and supporting documents |
+| `cifar_experiment.py`, `cifar_demo.py` | Full CIFAR training and actual conditional inference |
+| `modal_full.py` | H100 execution and artifact retrieval |
+| `cifar_full_results/` | Full metrics, trained heads, policy, splits, and execution evidence |
+| `cifar_results/` | Historical reduced CIFAR artifacts |
+| `experiment.py`, `demo.py`, `results/`, `models/` | Historical digits pilot |
+| `scripts/`, `tests/`, `test_controller.py` | Analysis, artifact checks, and behavioral tests |
+| `docs/` | Method, results, and instructor responses |
+| `presentation/` | Final slides, script, reports, and historical presentations |
 | `proposal/` | Latest supplied proposal |
-
-Only load serialized model files from a trusted source. The supplied joblib file comes from this project run.
-
-## Reproducibility
-
-The digits split uses random states 42, 43, and 44. Its sizes are 898 base, 359 controller, 180 validation, and 360 test examples.
-
-The experiment trains each base classifier before freezing it. It tests four cost penalties: 0, 0.05, 0.15, and 0.30. Each penalty uses controller seeds 7, 19, and 31.
-
-Validation selects a policy within one percentage point of the full ensemble accuracy. It then minimizes mean calls, followed by negative log likelihood. The delivered policy uses penalty 0.30 and seed 7.
-
-The final test set does not select the policy. The reported best test classifier is a descriptive comparison, not a test-selected deployment recommendation.
-
-Exact evidence is in [summary.json](results/summary.json), [test metrics](results/test_metrics.csv), and [validation candidates](results/validation_candidates.csv). The saved split indices support independent leakage checks.
 
 ## Scope and limits
 
-- The digits pilot uses one image split, not a writer-disjoint split.
-- The reward charges equal model-call units. Separate latency measurements include the controller.
-- The implemented aggregation is uniform averaging over queried classifiers.
-- Offline training caches predictions. Actual lazy inference never computes skipped classifiers.
-- Bootstrap intervals cover fixed test predictions, not uncertainty from retraining.
-- The CIFAR quick run is verified. Full-dataset performance remains unverified.
-- The larger proposal still needs repeated seeds, cost-aware ablations, and stronger stopping baselines.
+- The completed full run uses frozen features, not backbone fine-tuning.
+- The study uses one data split and three controller seeds per cost weight.
+- The reward charges unequal measured model costs. It excludes controller overhead.
+- Live timing includes the controller, but uses only one ordered pass on 128 images.
+- The controller averages queried predictions. It has no hard latency budget.
+- Cached predictions support training. Actual inference skips unselected models.
+- The static-subset comparison is an additional analysis after the main run.
+- Repeated splits, matched-budget comparisons, and stronger stopping baselines remain useful follow-up work.
+- The project measures image classification. It measures no LLM speedup.
+
+Only load serialized model files from a trusted source.
 
 Team: Khiem Tran, Ram Iyer, Anubhab LNU, and Ritvik Sharma.
 
 ## References
 
-- [Digits dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html)
-- [REINFORCE: Williams, 1992](https://doi.org/10.1007/BF00992696)
-- [Deep ensembles, 2017](https://proceedings.neurips.cc/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html)
-- [Early-exit ensembles: Xia and Bouganis, 2023](https://arxiv.org/abs/2303.08010)
 - [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html)
 - [TorchVision models](https://docs.pytorch.org/vision/stable/models.html)
+- [REINFORCE: Williams, 1992](https://doi.org/10.1007/BF00992696)
+- [Deep ensembles, 2017](https://proceedings.neurips.cc/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html)
+- [LLM connections and primary sources](docs/LLM_CONNECTIONS.md)

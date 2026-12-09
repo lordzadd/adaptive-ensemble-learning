@@ -1,0 +1,48 @@
+[
+  {
+    "setting": "default",
+    "models": [
+      {
+        "model": "MobileNetV3-Small",
+        "max_probability_error": 0.029202168333488432,
+        "rows_failing_existing_tolerance": 78
+      },
+      {
+        "model": "ResNet18",
+        "max_probability_error": 0.006146353844479813,
+        "rows_failing_existing_tolerance": 80
+      },
+      {
+        "model": "EfficientNet-B0",
+        "max_probability_error": 0.005568030108542121,
+        "rows_failing_existing_tolerance": 25
+      }
+    ],
+    "max_ensemble_error": 0.009862094303406899,
+    "mask_mismatches": 0,
+    "rows_above_2e5": 83
+  },
+  {
+    "setting": "ieee",
+    "models": [
+      {
+        "model": "MobileNetV3-Small",
+        "max_probability_error": 7.578980623090814e-07,
+        "rows_failing_existing_tolerance": 0
+      },
+      {
+        "model": "ResNet18",
+        "max_probability_error": 4.460831311003943e-06,
+        "rows_failing_existing_tolerance": 0
+      },
+      {
+        "model": "EfficientNet-B0",
+        "max_probability_error": 6.915635760718075e-07,
+        "rows_failing_existing_tolerance": 0
+      }
+    ],
+    "max_ensemble_error": 1.4920959219844043e-06,
+    "mask_mismatches": 0,
+    "rows_above_2e5": 0
+  }
+]

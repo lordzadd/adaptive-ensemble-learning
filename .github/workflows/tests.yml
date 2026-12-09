@@ -22,6 +22,8 @@ jobs:
           OMP_NUM_THREADS: '1'
         run: python -m unittest discover -v
       - name: Check Python syntax
-        run: python -m compileall -q experiment.py demo.py cifar_experiment.py cifar_demo.py scripts tests
-      - name: Validate measured CIFAR artifacts
+        run: python -m compileall -q experiment.py demo.py cifar_experiment.py cifar_demo.py modal_full.py scripts tests
+      - name: Validate historical reduced CIFAR artifacts
         run: python scripts/validate_cifar_results.py --artifacts cifar_results
+      - name: Validate full CIFAR artifacts
+        run: python scripts/validate_cifar_results.py --artifacts cifar_full_results

@@ -1,5 +1,7 @@
 # Method
 
+The main experiment is the completed [full CIFAR-10 run](FULL_RESULTS.md). Sections marked digits describe the earlier pilot.
+
 ## Problem
 
 A full ensemble executes every classifier for every image. An adaptive ensemble can stop when further predictions do not justify their cost.
@@ -19,11 +21,11 @@ The episode starts by executing the designated initial classifier. Its cost alwa
 
 A query updates `S_(t+1) = S_t ∪ {j}` and adds `(j, p_j)` to `O_t`. A remaining budget, when implemented, decreases by `c_j`. A budget constraint must mask unaffordable actions.
 
-The digits pilot uses a finite model-count horizon. It does not implement a hard latency budget. Exhausting the available classifiers ends the episode.
+Both implementations use a finite model-count horizon. Neither implements a hard latency budget. Exhausting the available classifiers ends the episode.
 
 ## Observations and aggregation
 
-The digits state includes the observed probability vectors, query mask, observed entropies, aggregate probabilities, aggregate entropy, disagreement, and call fraction.
+Both implementations use a state that includes the observed probability vectors, query mask, observed entropies, aggregate probabilities, aggregate entropy, disagreement, and call fraction.
 
 Unqueried probability slots remain zero. The mask distinguishes missing predictions from observed values. Neither labels nor unqueried predictions enter the policy.
 
@@ -45,7 +47,7 @@ The policy trains for 1,000 minibatches of 192 sampled controller examples. It e
 
 Frozen classifier predictions can be cached for training. The environment still hides every unqueried output. Deployment must use actual lazy execution to realize savings.
 
-For heterogeneous inference costs, the intended objective is:
+For a deployment objective that charges all inference work, the intended reward is:
 
 `R = log(p_S[y]) - lambda * C_total / C_full`
 
@@ -74,7 +76,7 @@ A single initial decision that selects a fixed subset is contextual gating. Sequ
 
 RL is a candidate method. A strong cascade or single classifier can perform better. The delivered digits results show this limitation.
 
-## CIFAR-10 extension
+## Completed full CIFAR-10 experiment
 
 The extension uses frozen ImageNet-pretrained feature extractors with trained ten-class linear heads. Its architectures are MobileNetV3-Small, ResNet-18, and EfficientNet-B0.
 
@@ -83,3 +85,13 @@ This implementation differs from the earlier proposed end-to-end fine-tuning pla
 Full mode assigns 40,000 training images to base heads, 5,000 to the controller, and 5,000 to validation. The official test set remains separate. Quick mode uses smaller disjoint subsets.
 
 Report the actual mode, split sizes, device, transformations, pretrained weight versions, and measured costs from each completed run. Do not combine CIFAR metrics with the digits snapshot.
+
+The CIFAR reward uses `C_total = sum(c_j for queried j)` and `C_full = sum(c_j for all j)`. Each fixed cost includes that model's transform, device transfer, backbone, and head. This estimate excludes controller overhead. Separate live timing includes the controller.
+
+The full run trains heads for 80 epochs and the controller for 1,500 steps. Cost weights are 0, 0.1, and 0.3. Each uses three controller seeds.
+
+Validation minimizes estimated model cost among policies within one percentage point of full-ensemble accuracy. Negative log likelihood breaks cost ties. The chosen policy uses weight 0.1 and seed 31.
+
+Main comparisons include each single model, the full ensemble, and a confidence stopping rule. A later audit selects a static subset from validation predictions. It does not use test accuracy for selection.
+
+The full experiment retains frozen backbones and one data split. It does not establish an optimal accuracy-cost frontier.

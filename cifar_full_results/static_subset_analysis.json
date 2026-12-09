@@ -1,0 +1,228 @@
+{
+  "scope": "Additional analysis after the main run; subset choice uses validation only. No live subset timing was measured.",
+  "selection_rule": "Validation accuracy within 1 percentage point of full ensemble, then minimum estimated cost, then NLL; otherwise highest validation accuracy",
+  "selected_validation": {
+    "method": "Fixed subset",
+    "accuracy": 0.9158,
+    "nll": 0.3130335095975772,
+    "ece": 0.04094812280081747,
+    "calls": 2.0,
+    "count": 5000,
+    "models": [
+      1,
+      2
+    ],
+    "estimated_model_ms": 11.318301499990469,
+    "cost_fraction": 0.6835033717562656
+  },
+  "selected_test": {
+    "method": "Static subset",
+    "accuracy": 0.9117,
+    "nll": 0.33139948198051317,
+    "ece": 0.04442356784553002,
+    "calls": 2.0,
+    "count": 10000,
+    "models": [
+      1,
+      2
+    ],
+    "estimated_model_ms": 11.318301499990469,
+    "cost_fraction": 0.6835033717562656
+  },
+  "validation_candidates": [
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.8792,
+      "nll": 0.3699731974756683,
+      "ece": 0.0361455020390776,
+      "calls": 1.0,
+      "count": 5000,
+      "models": [
+        0
+      ],
+      "estimated_model_ms": 5.24094600000069,
+      "cost_fraction": 0.3164966282437344
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.8306,
+      "nll": 0.5426304948715865,
+      "ece": 0.07794111536017312,
+      "calls": 1.0,
+      "count": 5000,
+      "models": [
+        1
+      ],
+      "estimated_model_ms": 3.1553254999963087,
+      "cost_fraction": 0.19054763810964195
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.901,
+      "nll": 0.6616949444963888,
+      "ece": 0.0764610403902337,
+      "calls": 1.0,
+      "count": 5000,
+      "models": [
+        2
+      ],
+      "estimated_model_ms": 8.16297599999416,
+      "cost_fraction": 0.49295573364662365
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.8956,
+      "nll": 0.31824481267801397,
+      "ece": 0.028104984036075052,
+      "calls": 2.0,
+      "count": 5000,
+      "models": [
+        0,
+        1
+      ],
+      "estimated_model_ms": 8.396271499996999,
+      "cost_fraction": 0.5070442663533764
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.918,
+      "nll": 0.2706425355913414,
+      "ece": 0.026609618495132565,
+      "calls": 2.0,
+      "count": 5000,
+      "models": [
+        0,
+        2
+      ],
+      "estimated_model_ms": 13.40392199999485,
+      "cost_fraction": 0.8094523618903581
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.9158,
+      "nll": 0.3130335095975772,
+      "ece": 0.04094812280081747,
+      "calls": 2.0,
+      "count": 5000,
+      "models": [
+        1,
+        2
+      ],
+      "estimated_model_ms": 11.318301499990469,
+      "cost_fraction": 0.6835033717562656
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.925,
+      "nll": 0.25932536658899347,
+      "ece": 0.04604244308875563,
+      "calls": 3.0,
+      "count": 5000,
+      "models": [
+        0,
+        1,
+        2
+      ],
+      "estimated_model_ms": 16.55924749999116,
+      "cost_fraction": 1.0
+    }
+  ],
+  "all_test_subsets": [
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.873,
+      "nll": 0.39772931726037464,
+      "ece": 0.03947872124009659,
+      "calls": 1.0,
+      "count": 10000,
+      "models": [
+        0
+      ],
+      "estimated_model_ms": 5.24094600000069,
+      "cost_fraction": 0.3164966282437344
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.8311,
+      "nll": 0.5740710702752644,
+      "ece": 0.07508554350590388,
+      "calls": 1.0,
+      "count": 10000,
+      "models": [
+        1
+      ],
+      "estimated_model_ms": 3.1553254999963087,
+      "cost_fraction": 0.19054763810964195
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.895,
+      "nll": 0.6970737721497108,
+      "ece": 0.08028247743159106,
+      "calls": 1.0,
+      "count": 10000,
+      "models": [
+        2
+      ],
+      "estimated_model_ms": 8.16297599999416,
+      "cost_fraction": 0.49295573364662365
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.893,
+      "nll": 0.3328789743932352,
+      "ece": 0.029431473318136316,
+      "calls": 2.0,
+      "count": 10000,
+      "models": [
+        0,
+        1
+      ],
+      "estimated_model_ms": 8.396271499996999,
+      "cost_fraction": 0.5070442663533764
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.9095,
+      "nll": 0.2882448664683497,
+      "ece": 0.023100106892119922,
+      "calls": 2.0,
+      "count": 10000,
+      "models": [
+        0,
+        2
+      ],
+      "estimated_model_ms": 13.40392199999485,
+      "cost_fraction": 0.8094523618903581
+    },
+    {
+      "method": "Static subset",
+      "accuracy": 0.9117,
+      "nll": 0.33139948198051317,
+      "ece": 0.04442356784553002,
+      "calls": 2.0,
+      "count": 10000,
+      "models": [
+        1,
+        2
+      ],
+      "estimated_model_ms": 11.318301499990469,
+      "cost_fraction": 0.6835033717562656
+    },
+    {
+      "method": "Fixed subset",
+      "accuracy": 0.9193,
+      "nll": 0.27305442762947935,
+      "ece": 0.043709504197806164,
+      "calls": 3.0,
+      "count": 10000,
+      "models": [
+        0,
+        1,
+        2
+      ],
+      "estimated_model_ms": 16.55924749999116,
+      "cost_fraction": 1.0
+    }
+  ]
+}

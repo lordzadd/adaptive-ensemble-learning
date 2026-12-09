@@ -19,7 +19,7 @@ import torch
 from torch import nn
 from torchvision import datasets
 
-from cifar_experiment import NAMES, build_models, core, lazy_predict
+from cifar_experiment import NAMES, build_models, core, lazy_predict, configure_precision
 
 
 CLASSES = ['airplane', 'automobile', 'bird', 'cat', 'deer',
@@ -27,6 +27,7 @@ CLASSES = ['airplane', 'automobile', 'bird', 'cat', 'deer',
 
 
 def load_artifacts(directory, device):
+    configure_precision()
     required = [directory / f'head_{i}.pt' for i in range(3)]
     required += [directory / 'policy_weights.npz']
     missing = [str(p) for p in required if not p.is_file()]

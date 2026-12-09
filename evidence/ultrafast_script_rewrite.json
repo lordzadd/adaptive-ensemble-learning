@@ -1,0 +1,25 @@
+{
+  "id": "resp_0987b4ae1cfa3e6a006b18b0c7179c87d0aa288db7da736f28",
+  "model": "gpt-6-astra",
+  "service_tier": "ultrafast",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 9717,
+    "input_tokens_details": {
+      "cache_write_tokens": 9714,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 9714
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 2115,
+    "output_tokens_details": {
+      "reasoning_tokens": 103
+    },
+    "total_tokens": 11832
+  },
+  "seconds": 9.41,
+  "spoken_words": 1082,
+  "review": "Checked against full CIFAR artifacts; wording edited for clarity after API rewrite."
+}
