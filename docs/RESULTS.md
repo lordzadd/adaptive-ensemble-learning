@@ -69,6 +69,6 @@ The delivered checks compare lazy inference with the cached simulator on 120 tes
 
 ## Remaining work
 
-CIFAR-10 results require a completed execution of the new extension. Full-scale training, repeated data splits, and stronger stopping baselines remain necessary.
+The reduced CIFAR-10 extension completed on a Colab Tesla T4. Its separate [results report](CIFAR_RESULTS.md) preserves the dataset distinction. Full-scale training, repeated data splits, and stronger stopping baselines remain necessary.
 
 The digits controller uses equal-cost rewards. Its latency measurements do not imply that the reward directly optimizes latency.

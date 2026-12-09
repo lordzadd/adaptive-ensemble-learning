@@ -60,7 +60,7 @@ The selected policy uses one classifier for 274 test images, two for 78, and thr
 
 ## 5. Which datasets, architectures, and data splits?
 
-Repository update: a CIFAR-10 extension is now being added. It trains linear heads on frozen ImageNet features. This differs from the fine-tuning plan below. Its results remain pending until execution is verified.
+Repository update: the reduced CIFAR-10 extension completed on a Colab Tesla T4. It trains linear heads on frozen ImageNet features. This differs from the full fine-tuning plan below. The run uses 2,000 base, 800 controller, 400 validation, and 800 test images. It reaches 87.00% RL accuracy and 87.50% full-ensemble accuracy. See [verified results](CIFAR_RESULTS.md) and [execution evidence](EXECUTION.md). The full-data study remains unrun.
 
 Completed pilot: scikit-learn digits, with 1,797 grayscale 8-by-8 images and ten classes. The classifiers are logistic regression and three MLPs: 32 hidden units, 64 hidden units, and 128 then 64 hidden units.
 
