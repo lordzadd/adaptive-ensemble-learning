@@ -1,0 +1,25 @@
+# Environments and interpreter state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.pytest_cache/
+
+# Downloaded datasets and runtime caches
+data/
+datasets/
+.cache/
+downloadcache/
+wandb/
+
+# Local credentials and temporary files
+.env
+.env.*
+*.colabctl.json
+*.log
+*.tmp
+
+# New training artifacts; retain the delivered tracked digits snapshot
+cifar_results*/

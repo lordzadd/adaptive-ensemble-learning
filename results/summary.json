@@ -1,0 +1,468 @@
+{
+  "dataset": "scikit-learn handwritten digits",
+  "samples": 1797,
+  "features": 64,
+  "classes": 10,
+  "splits": {
+    "base": 898,
+    "controller": 359,
+    "validation": 180,
+    "test": 360
+  },
+  "models": [
+    "Logistic",
+    "MLP 32",
+    "MLP 64",
+    "MLP 128-64"
+  ],
+  "selected": {
+    "method": "RL",
+    "accuracy": 0.9666666666666667,
+    "nll": 0.17022873577504866,
+    "ece": 0.05616903130902734,
+    "calls": 1.2333333333333334,
+    "count": 180,
+    "lambda": 0.3,
+    "seed": 7
+  },
+  "selection_rule": "Validation accuracy within 1 percentage point of uniform ensemble, then minimum mean calls, then minimum NLL.",
+  "full_validation_accuracy": 0.9666666666666667,
+  "heuristic": {
+    "method": "Confidence",
+    "accuracy": 0.9611111111111111,
+    "nll": 0.1968662552575041,
+    "ece": 0.07394975605165374,
+    "calls": 1.0444444444444445,
+    "count": 180,
+    "threshold": 0.5
+  },
+  "static_weights": [
+    4.466912950640278e-17,
+    0.087197168689144,
+    1.3617579286417936e-16,
+    0.9128028313108559
+  ],
+  "test": [
+    {
+      "method": "Logistic",
+      "accuracy": 0.9666666666666667,
+      "nll": 0.19541824046639505,
+      "ece": 0.08821421580615518,
+      "calls": 1.0,
+      "count": 360
+    },
+    {
+      "method": "MLP 32",
+      "accuracy": 0.9694444444444444,
+      "nll": 0.1037922259583903,
+      "ece": 0.02293216008664842,
+      "calls": 1.0,
+      "count": 360
+    },
+    {
+      "method": "MLP 64",
+      "accuracy": 0.975,
+      "nll": 0.09457634681340933,
+      "ece": 0.015892512606398748,
+      "calls": 1.0,
+      "count": 360
+    },
+    {
+      "method": "MLP 128-64",
+      "accuracy": 0.9638888888888889,
+      "nll": 0.1054348897619113,
+      "ece": 0.018365840035429147,
+      "calls": 1.0,
+      "count": 360
+    },
+    {
+      "method": "Majority vote",
+      "accuracy": 0.9694444444444444,
+      "nll": 0.7175231452154079,
+      "ece": 0.01875000000000001,
+      "calls": 4.0,
+      "count": 360
+    },
+    {
+      "method": "Uniform ensemble",
+      "accuracy": 0.9722222222222222,
+      "nll": 0.11486369139520645,
+      "ece": 0.038687728576210875,
+      "calls": 4.0,
+      "count": 360
+    },
+    {
+      "method": "Learned weights",
+      "accuracy": 0.9638888888888889,
+      "nll": 0.10337001737097835,
+      "ece": 0.018559213112435566,
+      "calls": 4.0,
+      "count": 360
+    },
+    {
+      "method": "Confidence rule",
+      "accuracy": 0.9666666666666667,
+      "nll": 0.18144122748255395,
+      "ece": 0.07869396564760762,
+      "calls": 1.0833333333333333,
+      "count": 360
+    },
+    {
+      "method": "RL controller",
+      "accuracy": 0.9694444444444444,
+      "nll": 0.1514604359188296,
+      "ece": 0.0659052154848805,
+      "calls": 1.261111111111111,
+      "count": 360
+    }
+  ],
+  "sensitivity": [
+    {
+      "method": "RL",
+      "accuracy": 0.9722222222222222,
+      "nll": 0.11486369139520645,
+      "ece": 0.038687728576210875,
+      "calls": 4.0,
+      "count": 360,
+      "lambda": 0.0,
+      "seed": 7
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9722222222222222,
+      "nll": 0.12453837236596386,
+      "ece": 0.04145255240515229,
+      "calls": 2.463888888888889,
+      "count": 360,
+      "lambda": 0.05,
+      "seed": 19
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9694444444444444,
+      "nll": 0.1479372158371759,
+      "ece": 0.057121057429121574,
+      "calls": 1.3916666666666666,
+      "count": 360,
+      "lambda": 0.15,
+      "seed": 7
+    },
+    {
+      "method": "RL",
+      "accuracy": 0.9694444444444444,
+      "nll": 0.1514604359188296,
+      "ece": 0.0659052154848805,
+      "calls": 1.261111111111111,
+      "count": 360,
+      "lambda": 0.3,
+      "seed": 7
+    }
+  ],
+  "corruptions": {
+    "Gaussian noise (sigma=0.15)": [
+      {
+        "method": "Uniform ensemble",
+        "accuracy": 0.9305555555555556,
+        "nll": 0.196340741496593,
+        "ece": 0.0481049321180291,
+        "calls": 4.0,
+        "count": 360
+      },
+      {
+        "method": "Confidence rule",
+        "accuracy": 0.9333333333333333,
+        "nll": 0.2697653044540479,
+        "ece": 0.09351339373819226,
+        "calls": 1.1277777777777778,
+        "count": 360
+      },
+      {
+        "method": "RL controller",
+        "accuracy": 0.9361111111111111,
+        "nll": 0.2339810310696697,
+        "ece": 0.07675606858809486,
+        "calls": 1.363888888888889,
+        "count": 360
+      }
+    ],
+    "Gaussian blur (sigma=0.6)": [
+      {
+        "method": "Uniform ensemble",
+        "accuracy": 0.9277777777777778,
+        "nll": 0.23182593406461263,
+        "ece": 0.05337903847092787,
+        "calls": 4.0,
+        "count": 360
+      },
+      {
+        "method": "Confidence rule",
+        "accuracy": 0.9277777777777778,
+        "nll": 0.36525791432103316,
+        "ece": 0.1601248874661683,
+        "calls": 1.261111111111111,
+        "count": 360
+      },
+      {
+        "method": "RL controller",
+        "accuracy": 0.9333333333333333,
+        "nll": 0.29046867820996825,
+        "ece": 0.11437279257428715,
+        "calls": 1.6333333333333333,
+        "count": 360
+      }
+    ]
+  },
+  "timing": {
+    "Uniform ensemble": {
+      "median_ms": 0.270563003141433,
+      "p95_ms": 0.29612709913635626,
+      "n": 360
+    },
+    "RL controller": {
+      "median_ms": 0.12183349463157356,
+      "p95_ms": 0.2588284987723455,
+      "n": 360
+    },
+    "Confidence rule": {
+      "median_ms": 0.08445799903711304,
+      "p95_ms": 0.14230805318220538,
+      "n": 360
+    },
+    "Logistic": {
+      "median_ms": 0.0678329961374402,
+      "p95_ms": 0.0752080581150949,
+      "n": 360
+    },
+    "MLP 32": {
+      "median_ms": 0.06608299736399204,
+      "p95_ms": 0.0766691126045771,
+      "n": 360
+    },
+    "MLP 64": {
+      "median_ms": 0.06479099829448387,
+      "p95_ms": 0.07333509493037127,
+      "n": 360
+    },
+    "MLP 128-64": {
+      "median_ms": 0.06893749377923086,
+      "p95_ms": 0.07658125032321551,
+      "n": 360
+    }
+  },
+  "call_histogram": {
+    "1": 274,
+    "2": 78,
+    "3": 8,
+    "4": 0
+  },
+  "rl_accuracy_bootstrap_95ci": [
+    0.9527777777777777,
+    0.9861111111111112
+  ],
+  "rl_minus_full_accuracy_bootstrap_95ci": [
+    -0.008333333333333333,
+    0.0
+  ],
+  "demo": [
+    {
+      "kind": "early_stop",
+      "dataset_index": 25,
+      "label": 5,
+      "prediction": 5,
+      "confidence": 0.9437486129000139,
+      "models": [
+        "Logistic"
+      ],
+      "pixels": [
+        [
+          0.0,
+          0.0,
+          12.0,
+          8.0,
+          8.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.0,
+          16.0,
+          16.0,
+          11.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          14.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.0,
+          14.0,
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          15.0,
+          16.0,
+          9.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          16.0,
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.0,
+          8.0,
+          16.0,
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          11.0,
+          14.0,
+          9.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "kind": "consult_more",
+      "dataset_index": 187,
+      "label": 2,
+      "prediction": 2,
+      "confidence": 0.8863205519604862,
+      "models": [
+        "Logistic",
+        "MLP 128-64"
+      ],
+      "pixels": [
+        [
+          0.0,
+          0.0,
+          9.0,
+          16.0,
+          5.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.0,
+          16.0,
+          16.0,
+          15.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.0,
+          16.0,
+          14.0,
+          16.0,
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.0,
+          6.0,
+          12.0,
+          16.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          15.0,
+          12.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          7.0,
+          16.0,
+          6.0,
+          1.0,
+          3.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.0,
+          16.0,
+          13.0,
+          15.0,
+          8.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          7.0,
+          16.0,
+          16.0,
+          8.0,
+          1.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "proposal": "_ML_proposal_-1.pdf, supplied by the user, pages 1-2",
+    "digits": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "reinforce": "https://doi.org/10.1007/BF00992696",
+    "ensembles": "https://proceedings.neurips.cc/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html"
+  },
+  "hardware": "macOS-27.2.1-arm64-arm-64bit-Mach-O arm64",
+  "seed_scope": "One stratified data split, three controller seeds per lambda. No writer-disjoint split.",
+  "checks": [
+    "All four splits are disjoint.",
+    "Unused predictions cannot change the state.",
+    "Query masks prevent duplicate calls.",
+    "Lazy predictions match the cached simulator on 120 test images across three runs."
+  ],
+  "seconds": 14.43329405784607
+}

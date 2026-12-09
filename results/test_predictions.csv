@@ -1,0 +1,361 @@
+dataset_index,label,rl_prediction,full_prediction,calls,queried_models
+173,7,7,7,1.0,Logistic
+810,6,6,6,1.0,Logistic
+606,1,1,1,2.0,Logistic;MLP 128-64
+1174,7,7,7,1.0,Logistic
+1284,8,8,8,2.0,Logistic;MLP 128-64
+1207,2,2,2,1.0,Logistic
+1242,1,1,1,2.0,Logistic;MLP 128-64
+1760,1,1,1,1.0,Logistic
+559,7,7,7,1.0,Logistic
+66,6,6,6,1.0,Logistic
+921,6,6,6,1.0,Logistic
+2,2,2,2,2.0,Logistic;MLP 128-64
+1244,4,4,4,1.0,Logistic
+232,6,6,6,1.0,Logistic
+1004,3,3,3,1.0,Logistic
+1415,0,0,0,1.0,Logistic
+1391,6,6,6,1.0,Logistic
+1665,9,9,9,2.0,Logistic;MLP 128-64
+59,3,3,3,1.0,Logistic
+1094,6,6,6,1.0,Logistic
+354,3,3,3,1.0,Logistic
+1744,2,2,2,1.0,Logistic
+1544,8,8,8,2.0,Logistic;MLP 128-64
+1773,6,6,6,1.0,Logistic
+1443,8,8,8,2.0,Logistic;MLP 128-64
+1093,6,6,6,1.0,Logistic
+1023,4,4,4,1.0,Logistic
+909,4,4,4,1.0,Logistic
+53,8,8,8,2.0,Logistic;MLP 128-64
+94,7,7,7,1.0,Logistic
+542,6,6,6,1.0,Logistic
+482,8,8,8,2.0,Logistic;MLP 128-64
+321,6,6,6,1.0,Logistic
+1748,7,7,7,1.0,Logistic
+1708,4,4,4,1.0,Logistic
+1122,6,6,6,1.0,Logistic
+1729,3,5,5,3.0,Logistic;MLP 128-64;MLP 64
+530,4,4,4,1.0,Logistic
+1327,8,8,8,2.0,Logistic;MLP 128-64
+697,2,2,2,2.0,Logistic;MLP 128-64
+357,0,0,0,1.0,Logistic
+1676,9,9,9,1.0,Logistic
+626,4,4,4,1.0,Logistic
+535,9,9,9,2.0,Logistic;MLP 128-64
+33,5,5,5,1.0,Logistic
+877,0,0,0,1.0,Logistic
+301,3,3,3,1.0,Logistic
+854,0,0,0,1.0,Logistic
+1394,1,1,1,2.0,Logistic;MLP 128-64
+879,3,3,3,1.0,Logistic
+718,0,0,0,1.0,Logistic
+1334,1,1,1,1.0,Logistic
+1501,7,7,7,1.0,Logistic
+175,3,3,3,1.0,Logistic
+226,3,3,3,1.0,Logistic
+736,1,1,1,2.0,Logistic;MLP 128-64
+772,0,0,0,1.0,Logistic
+1324,9,9,9,1.0,Logistic
+983,7,7,7,1.0,Logistic
+441,0,0,0,1.0,Logistic
+734,6,6,6,1.0,Logistic
+196,6,6,6,1.0,Logistic
+1036,7,7,7,1.0,Logistic
+1213,1,1,1,1.0,Logistic
+1001,4,4,4,1.0,Logistic
+1152,9,9,9,1.0,Logistic
+1209,7,7,7,1.0,Logistic
+631,2,2,2,1.0,Logistic
+811,5,5,5,1.0,Logistic
+1292,5,5,5,1.0,Logistic
+1751,2,2,2,1.0,Logistic
+269,3,3,3,1.0,Logistic
+380,4,4,4,1.0,Logistic
+925,0,0,0,1.0,Logistic
+560,7,7,7,1.0,Logistic
+1362,2,2,2,1.0,Logistic
+282,6,6,6,1.0,Logistic
+1599,1,1,1,2.0,Logistic;MLP 128-64
+1312,5,5,5,1.0,Logistic
+1304,7,7,7,1.0,Logistic
+253,8,8,8,2.0,Logistic;MLP 128-64
+806,0,0,0,1.0,Logistic
+1516,0,0,0,1.0,Logistic
+965,3,3,3,2.0,Logistic;MLP 128-64
+1582,9,5,5,3.0,Logistic;MLP 128-64;MLP 64
+1523,7,7,7,1.0,Logistic
+151,1,1,1,1.0,Logistic
+970,4,4,4,1.0,Logistic
+1445,0,0,0,1.0,Logistic
+1704,9,9,9,1.0,Logistic
+795,9,9,9,2.0,Logistic;MLP 128-64
+69,9,8,8,2.0,Logistic;MLP 128-64
+1663,0,0,0,1.0,Logistic
+526,0,0,0,1.0,Logistic
+365,5,5,5,1.0,Logistic
+684,8,8,8,1.0,Logistic
+768,8,8,8,1.0,Logistic
+564,0,0,0,1.0,Logistic
+1764,4,4,4,1.0,Logistic
+93,1,1,1,1.0,Logistic
+719,9,9,9,2.0,Logistic;MLP 128-64
+871,6,6,6,1.0,Logistic
+717,5,5,5,1.0,Logistic
+643,8,8,8,2.0,Logistic;MLP 128-64
+55,0,0,0,1.0,Logistic
+1158,1,1,1,1.0,Logistic
+461,2,2,2,1.0,Logistic
+593,2,2,2,1.0,Logistic
+1517,5,5,5,1.0,Logistic
+1107,1,1,1,2.0,Logistic;MLP 128-64
+3,3,3,3,1.0,Logistic
+1046,7,7,7,1.0,Logistic
+1319,5,5,5,1.0,Logistic
+74,5,5,5,2.0,Logistic;MLP 128-64
+1101,5,5,5,1.0,Logistic
+481,6,6,6,1.0,Logistic
+38,8,8,8,2.0,Logistic;MLP 128-64
+821,3,3,3,1.0,Logistic
+658,2,2,2,2.0,Logistic;MLP 128-64
+518,2,1,1,2.0,Logistic;MLP 128-64
+289,5,5,5,1.0,Logistic
+1441,6,6,6,1.0,Logistic
+743,4,4,4,1.0,Logistic
+244,2,2,2,2.0,Logistic;MLP 128-64
+1762,6,6,6,1.0,Logistic
+1279,8,8,8,2.0,Logistic;MLP 128-64
+683,9,9,9,2.0,Logistic;MLP 128-64
+1419,4,4,4,1.0,Logistic
+1546,1,1,1,1.0,Logistic
+500,8,8,8,2.0,Logistic;MLP 128-64
+580,4,4,4,1.0,Logistic
+1687,0,0,0,1.0,Logistic
+130,0,0,0,1.0,Logistic
+998,4,4,4,1.0,Logistic
+1411,4,4,4,1.0,Logistic
+1673,6,6,6,1.0,Logistic
+1707,8,8,8,1.0,Logistic
+941,0,0,0,1.0,Logistic
+1460,3,3,3,1.0,Logistic
+570,2,2,2,1.0,Logistic
+234,6,6,6,1.0,Logistic
+1624,3,3,3,1.0,Logistic
+1459,7,7,7,2.0,Logistic;MLP 128-64
+1143,2,2,2,1.0,Logistic
+1688,1,1,1,2.0,Logistic;MLP 128-64
+470,2,2,2,1.0,Logistic
+677,9,9,9,3.0,Logistic;MLP 128-64;MLP 64
+1377,1,1,1,2.0,Logistic;MLP 128-64
+1358,5,5,5,1.0,Logistic
+660,4,4,4,1.0,Logistic
+634,7,7,7,1.0,Logistic
+944,9,9,9,1.0,Logistic
+1628,4,4,4,2.0,Logistic;MLP 128-64
+1674,7,7,7,1.0,Logistic
+445,3,3,3,1.0,Logistic
+1533,7,7,7,1.0,Logistic
+1141,8,8,8,1.0,Logistic
+1675,8,8,8,2.0,Logistic;MLP 128-64
+123,8,8,8,2.0,Logistic;MLP 128-64
+1039,0,0,0,1.0,Logistic
+419,5,5,5,1.0,Logistic
+254,9,9,9,1.0,Logistic
+236,7,7,7,1.0,Logistic
+1502,4,4,4,1.0,Logistic
+1392,9,9,9,1.0,Logistic
+1414,8,8,8,2.0,Logistic;MLP 128-64
+709,3,3,3,1.0,Logistic
+1180,3,3,3,1.0,Logistic
+1387,4,4,4,1.0,Logistic
+386,0,0,0,1.0,Logistic
+522,6,6,6,1.0,Logistic
+1070,4,4,4,1.0,Logistic
+544,8,8,8,1.0,Logistic
+1649,7,7,7,1.0,Logistic
+1276,9,9,9,1.0,Logistic
+667,1,1,1,2.0,Logistic;MLP 128-64
+1214,2,2,2,1.0,Logistic
+705,3,3,3,1.0,Logistic
+1370,3,3,3,1.0,Logistic
+1416,1,1,1,1.0,Logistic
+532,6,6,6,1.0,Logistic
+1562,9,9,9,2.0,Logistic;MLP 128-64
+1512,4,4,4,1.0,Logistic
+1763,8,8,8,1.0,Logistic
+1684,7,7,7,1.0,Logistic
+1130,3,3,3,1.0,Logistic
+1102,2,2,2,1.0,Logistic
+116,2,2,2,2.0,Logistic;MLP 128-64
+861,1,1,1,2.0,Logistic;MLP 128-64
+186,1,1,1,1.0,Logistic
+1382,6,6,6,1.0,Logistic
+17,7,7,7,2.0,Logistic;MLP 128-64
+444,6,6,6,1.0,Logistic
+493,1,1,1,1.0,Logistic
+712,6,6,6,1.0,Logistic
+1137,4,4,4,1.0,Logistic
+765,9,9,9,2.0,Logistic;MLP 128-64
+1615,0,0,0,2.0,Logistic;MLP 128-64
+492,6,8,8,2.0,Logistic;MLP 128-64
+327,5,5,5,1.0,Logistic
+250,4,4,4,1.0,Logistic
+845,9,9,9,1.0,Logistic
+1300,3,3,3,1.0,Logistic
+1545,0,0,0,1.0,Logistic
+1461,5,5,5,1.0,Logistic
+1376,3,3,3,1.0,Logistic
+1098,5,5,5,1.0,Logistic
+930,5,5,5,3.0,Logistic;MLP 128-64;MLP 64
+345,3,3,3,1.0,Logistic
+1127,4,4,4,1.0,Logistic
+511,9,9,9,1.0,Logistic
+1062,5,5,5,1.0,Logistic
+1336,0,0,0,1.0,Logistic
+24,4,4,4,1.0,Logistic
+693,1,1,1,1.0,Logistic
+691,3,3,3,1.0,Logistic
+1134,1,1,1,1.0,Logistic
+857,7,7,7,1.0,Logistic
+1003,5,5,5,1.0,Logistic
+1493,0,0,0,1.0,Logistic
+1442,7,7,7,1.0,Logistic
+1743,8,8,8,1.0,Logistic
+1788,4,4,4,1.0,Logistic
+1267,4,4,4,1.0,Logistic
+644,9,9,9,1.0,Logistic
+62,3,3,3,1.0,Logistic
+40,8,8,8,1.0,Logistic
+1725,6,6,6,1.0,Logistic
+557,4,4,4,1.0,Logistic
+1317,0,0,0,1.0,Logistic
+751,9,9,9,2.0,Logistic;MLP 128-64
+781,5,5,5,1.0,Logistic
+1449,6,6,6,1.0,Logistic
+1602,3,3,3,3.0,Logistic;MLP 128-64;MLP 64
+1084,2,2,2,1.0,Logistic
+1506,3,3,3,1.0,Logistic
+1306,9,9,9,1.0,Logistic
+1692,5,5,5,2.0,Logistic;MLP 128-64
+952,1,1,1,2.0,Logistic;MLP 128-64
+230,5,5,5,1.0,Logistic
+237,5,5,5,1.0,Logistic
+1290,3,3,3,1.0,Logistic
+757,4,4,4,2.0,Logistic;MLP 128-64
+340,2,2,2,1.0,Logistic
+1112,1,1,1,1.0,Logistic
+519,3,9,9,2.0,Logistic;MLP 128-64
+9,9,9,9,1.0,Logistic
+653,7,7,7,1.0,Logistic
+1670,3,3,3,1.0,Logistic
+758,7,7,7,1.0,Logistic
+323,6,6,6,1.0,Logistic
+240,7,7,7,1.0,Logistic
+310,2,2,2,1.0,Logistic
+1742,2,2,2,2.0,Logistic;MLP 128-64
+1156,8,8,8,2.0,Logistic;MLP 128-64
+1329,1,1,1,1.0,Logistic
+1439,4,4,4,1.0,Logistic
+926,1,1,1,2.0,Logistic;MLP 128-64
+805,9,9,9,1.0,Logistic
+495,5,5,5,1.0,Logistic
+979,2,2,2,1.0,Logistic
+1489,5,5,5,1.0,Logistic
+44,7,7,7,1.0,Logistic
+1547,2,2,2,1.0,Logistic
+166,0,0,0,1.0,Logistic
+1672,5,5,5,1.0,Logistic
+1408,4,4,4,1.0,Logistic
+458,0,0,0,1.0,Logistic
+223,6,6,6,1.0,Logistic
+362,6,6,6,1.0,Logistic
+1659,5,5,5,1.0,Logistic
+1264,1,8,8,3.0,Logistic;MLP 128-64;MLP 64
+275,9,7,8,2.0,Logistic;MLP 128-64
+922,7,7,7,3.0,Logistic;MLP 128-64;MLP 64
+465,0,0,0,1.0,Logistic
+1313,6,6,6,1.0,Logistic
+312,1,1,1,2.0,Logistic;MLP 128-64
+394,8,8,8,2.0,Logistic;MLP 128-64
+1682,5,5,5,1.0,Logistic
+1694,7,7,7,1.0,Logistic
+1641,4,4,4,1.0,Logistic
+598,6,6,6,2.0,Logistic;MLP 128-64
+1187,0,0,0,1.0,Logistic
+1592,0,0,0,1.0,Logistic
+478,9,9,9,1.0,Logistic
+403,7,7,7,1.0,Logistic
+678,5,4,5,2.0,Logistic;MLP 128-64
+218,1,1,1,2.0,Logistic;MLP 128-64
+212,6,6,6,1.0,Logistic
+1538,8,8,8,2.0,Logistic;MLP 128-64
+1002,0,0,0,1.0,Logistic
+161,9,9,9,1.0,Logistic
+1250,1,1,1,1.0,Logistic
+907,2,2,2,1.0,Logistic
+1560,5,5,5,1.0,Logistic
+1247,1,1,1,1.0,Logistic
+1494,0,0,0,1.0,Logistic
+1752,1,1,1,1.0,Logistic
+450,4,4,4,1.0,Logistic
+899,8,5,5,3.0,Logistic;MLP 128-64;MLP 64
+1211,2,2,2,1.0,Logistic
+284,8,8,8,2.0,Logistic;MLP 128-64
+360,6,6,6,1.0,Logistic
+299,7,7,7,1.0,Logistic
+1240,3,3,3,1.0,Logistic
+152,2,2,2,1.0,Logistic
+184,2,2,2,2.0,Logistic;MLP 128-64
+1587,7,7,7,1.0,Logistic
+11,1,1,1,1.0,Logistic
+112,7,7,7,1.0,Logistic
+1087,3,3,3,1.0,Logistic
+766,5,5,5,1.0,Logistic
+540,4,4,4,1.0,Logistic
+1593,2,2,2,2.0,Logistic;MLP 128-64
+1009,7,7,7,1.0,Logistic
+636,5,5,5,1.0,Logistic
+671,5,5,5,1.0,Logistic
+621,9,9,9,2.0,Logistic;MLP 128-64
+1074,3,3,3,1.0,Logistic
+571,0,0,0,1.0,Logistic
+1529,8,8,8,2.0,Logistic;MLP 128-64
+956,2,2,2,1.0,Logistic
+695,0,0,0,1.0,Logistic
+1080,8,8,8,2.0,Logistic;MLP 128-64
+711,6,6,6,1.0,Logistic
+569,8,8,8,2.0,Logistic;MLP 128-64
+838,3,3,3,1.0,Logistic
+331,2,2,2,1.0,Logistic
+15,5,5,5,1.0,Logistic
+1326,9,9,9,2.0,Logistic;MLP 128-64
+707,7,7,7,1.0,Logistic
+620,6,6,6,1.0,Logistic
+589,9,9,9,2.0,Logistic;MLP 128-64
+148,8,8,8,1.0,Logistic
+863,4,4,4,1.0,Logistic
+348,9,9,9,2.0,Logistic;MLP 128-64
+207,2,2,2,1.0,Logistic
+463,2,2,2,1.0,Logistic
+1270,2,2,2,2.0,Logistic;MLP 128-64
+599,3,3,3,2.0,Logistic;MLP 128-64
+330,5,5,5,1.0,Logistic
+1246,3,3,3,1.0,Logistic
+32,5,5,5,1.0,Logistic
+972,1,1,1,1.0,Logistic
+1176,9,9,9,1.0,Logistic
+539,3,3,3,2.0,Logistic;MLP 128-64
+591,2,2,2,1.0,Logistic
+1262,9,9,9,1.0,Logistic
+1536,4,4,4,1.0,Logistic
+1522,1,1,1,2.0,Logistic;MLP 128-64
+722,8,8,8,1.0,Logistic
+873,4,4,4,1.0,Logistic
+221,1,1,1,1.0,Logistic
+596,1,1,1,2.0,Logistic;MLP 128-64
+594,0,0,0,1.0,Logistic
+513,8,8,8,1.0,Logistic
+1699,5,5,5,1.0,Logistic
+555,9,9,9,2.0,Logistic;MLP 128-64
+1553,8,1,1,2.0,Logistic;MLP 128-64
+1038,9,9,9,2.0,Logistic;MLP 128-64
