@@ -1,5 +1,19 @@
 # Adaptive Ensemble Learning
 
+Can we keep the accuracy of three image classifiers while running fewer of them? We study two decisions: when to ask another classifier and how much to trust each answer.
+
+**[Team paper](imagewoof/deliverables/Combined_UQ_Adaptive_Report.pdf)** · [Slides (PDF)](imagewoof/deliverables/Simple_Presentation.pdf) · [PowerPoint with notes](imagewoof/deliverables/Simple_Presentation.pptx) · [Speaking script](imagewoof/deliverables/Simple_Speaker_Script.pdf) · [One-page overview](imagewoof/deliverables/Read_This_First.md)
+
+1. On Imagewoof, we use uncertainty to weight the predictions of three classifiers.
+2. On CIFAR-10, we test whether a controller can skip classifiers. This experiment averages the available predictions.
+3. Back on Imagewoof, we train the weighting network to work with missing predictions and combine it with the controller.
+
+On 600 additional Imagewoof photos, the controller saves **53.42% of estimated model time** versus running all three classifiers. Accuracy is 94.67% versus 94.50%, a difference of one correct prediction. Confidence estimates worsen. EfficientNet-B0 alone costs less and reaches 94.50%.
+
+[Imagewoof code and reproduction steps](imagewoof/) · [Results and live timing](imagewoof/RESULTS.md) · [Experiment protocol](imagewoof/PROTOCOL.md)
+
+## CIFAR-10 experiment
+
 The full CIFAR-10 experiment is complete on a **Modal NVIDIA H100**. The controller decides whether to stop or run another image classifier.
 
 It sees only predictions from classifiers that have already run. This removes the circular cost problem in the original proposal.
@@ -8,7 +22,7 @@ It sees only predictions from classifiers that have already run. This removes th
 
 All 60,000 CIFAR-10 images have defined training, validation, or test roles. The ImageNet backbones stay frozen. We train the classification heads and controller.
 
-## Start here
+### CIFAR-10 materials
 
 - [Final presentation with speaker notes](presentation/Adaptive_Ensemble_CIFAR_Full_Final.pptx)
 - [Final presentation PDF](presentation/Adaptive_Ensemble_CIFAR_Full_Final.pdf)

@@ -1,0 +1,1154 @@
+[
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.2533956081670037,
+      "mean_calls": 2.09375
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.18327325747221526,
+      "mean_calls": 2.96875
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.16652457726766745,
+      "mean_calls": 2.703125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.20037943859982724,
+      "mean_calls": 2.390625
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.22777797313105286,
+      "mean_calls": 2.5546875
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.1535257421999,
+      "mean_calls": 2.5625
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.1985643837414867,
+      "mean_calls": 1.9765625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.32133657727259163,
+      "mean_calls": 2.96875
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.1103666789239654,
+      "mean_calls": 2.984375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.17606528769433494,
+      "mean_calls": 2.828125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.07874368914732949,
+      "mean_calls": 2.7109375
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.09714463432525769,
+      "mean_calls": 2.4921875
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.12951398323554553,
+      "mean_calls": 2.140625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.2310293873124051,
+      "mean_calls": 2.9609375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.1153903934509689,
+      "mean_calls": 3.0
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.29804360892837634,
+      "mean_calls": 2.984375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.2104950738093519,
+      "mean_calls": 3.0
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.11384986558524596,
+      "mean_calls": 2.8125
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.2729034875144746,
+      "mean_calls": 2.09375
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.26405187465873337,
+      "mean_calls": 2.2734375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.15198006309061685,
+      "mean_calls": 2.1328125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.15165854885569285,
+      "mean_calls": 2.09375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.24266694319283796,
+      "mean_calls": 2.1328125
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.19472865199181016,
+      "mean_calls": 2.046875
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.21689845353280837,
+      "mean_calls": 1.9765625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.24050804991962138,
+      "mean_calls": 2.7578125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.15880163305585454,
+      "mean_calls": 2.25
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.27732318328263766,
+      "mean_calls": 2.15625
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.23182078508435675,
+      "mean_calls": 2.0859375
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.23262596673017027,
+      "mean_calls": 2.1171875
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.14976519158321322,
+      "mean_calls": 2.140625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.17107287735492205,
+      "mean_calls": 2.328125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.1656408895741983,
+      "mean_calls": 2.0078125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.20937842069923074,
+      "mean_calls": 2.2734375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.2045402875690444,
+      "mean_calls": 2.234375
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.13621436256035802,
+      "mean_calls": 2.078125
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.31842187265857336,
+      "mean_calls": 2.09375
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.23804875483269416,
+      "mean_calls": 1.875
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.18038736720783033,
+      "mean_calls": 1.71875
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.19287696467648602,
+      "mean_calls": 1.5546875
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.28544714357143586,
+      "mean_calls": 1.640625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.15801554619450126,
+      "mean_calls": 1.59375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.259677949712559,
+      "mean_calls": 1.9765625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.25965749294576346,
+      "mean_calls": 1.890625
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.24860192360577987,
+      "mean_calls": 1.8203125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.26421517277119766,
+      "mean_calls": 1.65625
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.19311019710384963,
+      "mean_calls": 1.84375
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.25426239804138984,
+      "mean_calls": 1.53125
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.19701801106110456,
+      "mean_calls": 2.140625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.23236949229206033,
+      "mean_calls": 2.078125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.307394600102167,
+      "mean_calls": 1.8359375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.20145172340800055,
+      "mean_calls": 1.5390625
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.2117064592528155,
+      "mean_calls": 1.5390625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.2175265585762241,
+      "mean_calls": 1.5859375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.4484744016417128,
+      "mean_calls": 2.09375
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.3813741220645668,
+      "mean_calls": 1.3125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.21048810381695446,
+      "mean_calls": 1.421875
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.3393834472994506,
+      "mean_calls": 1.28125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.24344882250851513,
+      "mean_calls": 1.2265625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.2750959852675866,
+      "mean_calls": 1.25
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.3819050816547036,
+      "mean_calls": 1.9765625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.2924400741532522,
+      "mean_calls": 1.2734375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.3218759449508991,
+      "mean_calls": 1.234375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.2425044217896126,
+      "mean_calls": 1.3125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.2061996868433078,
+      "mean_calls": 1.25
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.2592172444665468,
+      "mean_calls": 1.265625
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.3320260667122226,
+      "mean_calls": 2.140625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.2950648529741179,
+      "mean_calls": 1.28125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.27082527318681643,
+      "mean_calls": 1.296875
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.3754305764067392,
+      "mean_calls": 1.359375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.2341988356578789,
+      "mean_calls": 1.21875
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.3173514219809702,
+      "mean_calls": 1.234375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.22642786208986848,
+      "mean_calls": 2.1015625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.14429791517605312,
+      "mean_calls": 2.984375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.11586125624742838,
+      "mean_calls": 2.3125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.23406891913485223,
+      "mean_calls": 2.203125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.20084470828019615,
+      "mean_calls": 2.484375
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.13762344281148373,
+      "mean_calls": 2.4609375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.21235226653181402,
+      "mean_calls": 1.9765625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.1543409306548325,
+      "mean_calls": 2.3984375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.19815871565490425,
+      "mean_calls": 2.5546875
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.21062663402484746,
+      "mean_calls": 2.4453125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.2074751253358574,
+      "mean_calls": 2.515625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.18005555430348547,
+      "mean_calls": 2.609375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.1272776609099442,
+      "mean_calls": 2.125
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.21749323569936585,
+      "mean_calls": 2.9140625
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.06268335133251926,
+      "mean_calls": 2.6015625
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.12529095314093955,
+      "mean_calls": 2.609375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.11730879783376055,
+      "mean_calls": 2.3828125
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.22668921437669184,
+      "mean_calls": 2.578125
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.2469587032904368,
+      "mean_calls": 2.1015625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.251558277293551,
+      "mean_calls": 2.3671875
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.15354777110555012,
+      "mean_calls": 2.3359375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.17133707649471625,
+      "mean_calls": 2.2109375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.11236353127034802,
+      "mean_calls": 2.0546875
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.07159288270502254,
+      "mean_calls": 2.140625
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.23203444079490024,
+      "mean_calls": 1.9765625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.18183465584789116,
+      "mean_calls": 2.328125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.19054669940250238,
+      "mean_calls": 2.328125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.1518878875369634,
+      "mean_calls": 2.1484375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.18050169991669027,
+      "mean_calls": 2.1640625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.23244104836865404,
+      "mean_calls": 1.9140625
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.14850468536996714,
+      "mean_calls": 2.125
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.1935815601766313,
+      "mean_calls": 2.84375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.1538219008292701,
+      "mean_calls": 2.609375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.1353242051510838,
+      "mean_calls": 2.34375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.1896398926821678,
+      "mean_calls": 1.96875
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.15726332453337405,
+      "mean_calls": 2.0703125
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.29486399942509617,
+      "mean_calls": 2.1015625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.23146196070511477,
+      "mean_calls": 1.7734375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.17833096932474982,
+      "mean_calls": 1.765625
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.31070647628010306,
+      "mean_calls": 1.7109375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.197662161877317,
+      "mean_calls": 1.703125
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.22586763696209997,
+      "mean_calls": 1.8203125
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.2779595140754348,
+      "mean_calls": 1.9765625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.19228446789909776,
+      "mean_calls": 2.078125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.28727779924358987,
+      "mean_calls": 2.0703125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.14994610237247308,
+      "mean_calls": 1.609375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.21384566776100017,
+      "mean_calls": 1.7890625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.2744675341237181,
+      "mean_calls": 1.890625
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.19803440911002065,
+      "mean_calls": 2.125
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.19603812599852352,
+      "mean_calls": 2.109375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.21352049738238066,
+      "mean_calls": 1.6796875
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.2043129401651207,
+      "mean_calls": 1.59375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.3475747589669347,
+      "mean_calls": 1.6328125
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.19009666376242115,
+      "mean_calls": 1.6015625
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.43173627409555154,
+      "mean_calls": 2.1015625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.3035026352274837,
+      "mean_calls": 1.3828125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.2691137083826117,
+      "mean_calls": 1.359375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.439776108227102,
+      "mean_calls": 1.359375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.2356177801791656,
+      "mean_calls": 1.359375
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.2981894267322989,
+      "mean_calls": 1.25
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.4091740091626763,
+      "mean_calls": 1.9765625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.3580577861841758,
+      "mean_calls": 1.328125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.349145082441613,
+      "mean_calls": 1.4140625
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.2890716947816284,
+      "mean_calls": 1.3203125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.27083545568758377,
+      "mean_calls": 1.3828125
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.26527804553923456,
+      "mean_calls": 1.359375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.3395479055101736,
+      "mean_calls": 2.125
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.34993865358253723,
+      "mean_calls": 1.328125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.31549724258950973,
+      "mean_calls": 1.359375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.42042067214524126,
+      "mean_calls": 1.40625
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.28353288198444404,
+      "mean_calls": 1.34375
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.26382797880178516,
+      "mean_calls": 1.359375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.20823808862541004,
+      "mean_calls": 2.0859375
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.13445328208530627,
+      "mean_calls": 2.09375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.14923640099128954,
+      "mean_calls": 2.2109375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.2199781700659958,
+      "mean_calls": 2.0390625
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.10811021971537796,
+      "mean_calls": 1.890625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.17958499082913573,
+      "mean_calls": 1.8359375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.14315432501111774,
+      "mean_calls": 1.9453125
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.1124562808292676,
+      "mean_calls": 2.125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.11795774138736381,
+      "mean_calls": 1.953125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.14635433151151,
+      "mean_calls": 2.2421875
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.12061059881319491,
+      "mean_calls": 1.8046875
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.1595528256825825,
+      "mean_calls": 1.6015625
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.09566746907771893,
+      "mean_calls": 2.1015625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.12947642222129357,
+      "mean_calls": 2.046875
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.17044999452457454,
+      "mean_calls": 2.046875
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.13790136170249112,
+      "mean_calls": 1.7578125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.16564165803187703,
+      "mean_calls": 2.40625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.14229823050573845,
+      "mean_calls": 1.734375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.23060479112985863,
+      "mean_calls": 2.0859375
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.21312387143073702,
+      "mean_calls": 1.296875
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.2965324288519239,
+      "mean_calls": 1.328125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.10727421189988257,
+      "mean_calls": 1.7578125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.23725352800831379,
+      "mean_calls": 1.75
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.20303341888549487,
+      "mean_calls": 1.53125
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.16434807742168517,
+      "mean_calls": 1.9453125
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.09345661278401171,
+      "mean_calls": 1.609375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.15711514878932792,
+      "mean_calls": 1.671875
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.13122813602376307,
+      "mean_calls": 1.484375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.1421064536547309,
+      "mean_calls": 1.578125
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.1272855265544718,
+      "mean_calls": 1.3828125
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.11818274314102403,
+      "mean_calls": 2.1015625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.20152936545541647,
+      "mean_calls": 1.8828125
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.15711377985688485,
+      "mean_calls": 1.6484375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.19382463881803852,
+      "mean_calls": 1.2734375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.10266864632515553,
+      "mean_calls": 1.5234375
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.2089122203478228,
+      "mean_calls": 1.546875
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.28279376364023867,
+      "mean_calls": 2.0859375
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.30138304496720786,
+      "mean_calls": 1.1015625
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.17061984396808028,
+      "mean_calls": 1.1328125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.16175328382540544,
+      "mean_calls": 1.0625
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.21842415550622277,
+      "mean_calls": 1.140625
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.20602038312073953,
+      "mean_calls": 1.046875
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.2138001663796758,
+      "mean_calls": 1.9453125
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.19595154547918614,
+      "mean_calls": 1.171875
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.1857792792391007,
+      "mean_calls": 1.2578125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.15671949055750423,
+      "mean_calls": 1.2109375
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.22191299273862686,
+      "mean_calls": 1.28125
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.19446858564072178,
+      "mean_calls": 1.21875
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.17071838262206926,
+      "mean_calls": 2.1015625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.2494958597630764,
+      "mean_calls": 1.1015625
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.1704843356359192,
+      "mean_calls": 1.2109375
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.13454086181558783,
+      "mean_calls": 1.1953125
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.21192761402257637,
+      "mean_calls": 1.1171875
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.194834288797824,
+      "mean_calls": 1.1484375
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.43190511366989587,
+      "mean_calls": 2.0859375
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.26461163055219705,
+      "mean_calls": 1.0234375
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.3221173110227078,
+      "mean_calls": 1.0078125
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.27853546451290573,
+      "mean_calls": 1.0
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.26972803211832475,
+      "mean_calls": 1.0
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.3669739015563487,
+      "mean_calls": 1.0
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.35509184911679187,
+      "mean_calls": 1.9453125
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.2779054980201775,
+      "mean_calls": 1.015625
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.28866970445585705,
+      "mean_calls": 1.0
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.42392366411081694,
+      "mean_calls": 1.0
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.284830830385316,
+      "mean_calls": 1.0
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.2673868467266015,
+      "mean_calls": 1.0
+    }
+  ],
+  [
+    {
+      "step": 1,
+      "mean_reward": -0.32082020971076985,
+      "mean_calls": 2.1015625
+    },
+    {
+      "step": 301,
+      "mean_reward": -0.29758296626200764,
+      "mean_calls": 1.015625
+    },
+    {
+      "step": 601,
+      "mean_reward": -0.3231916068046463,
+      "mean_calls": 1.0
+    },
+    {
+      "step": 901,
+      "mean_reward": -0.2681850374793705,
+      "mean_calls": 1.0
+    },
+    {
+      "step": 1201,
+      "mean_reward": -0.2697455415597993,
+      "mean_calls": 1.0
+    },
+    {
+      "step": 1500,
+      "mean_reward": -0.27213457249911754,
+      "mean_calls": 1.0
+    }
+  ]
+]

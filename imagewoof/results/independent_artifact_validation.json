@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "disjoint_images": 4500,
+  "historical_test": 800,
+  "fresh_confirmation": 600,
+  "methods_verified": 8,
+  "validation_selections_reproduced": true,
+  "source_hashes_match": true,
+  "calibration_outputs_reproduced": true,
+  "dense_gate_matches_notebook_implementation": true,
+  "boundary": "Saved artifacts and remote execution evidence checked. No new GPU rerun during validation."
+}

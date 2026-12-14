@@ -1,0 +1,173 @@
+{
+  "selection_rule": {
+    "target_cost_fraction": 0.63,
+    "accuracy_tolerance": 0.01,
+    "reference": "Dense UQ gate validation accuracy",
+    "eligible_order": "highest accuracy, then lowest NLL, then lowest cost",
+    "fallback": "within accuracy floor: lowest cost then highest accuracy then NLL; otherwise highest accuracy then lowest NLL then lowest cost",
+    "selection_split": "valid"
+  },
+  "choices": {
+    "rl": {
+      "initial": 1,
+      "candidate": 23,
+      "cost_weight": 0.3,
+      "seed": 31
+    },
+    "confidence": {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "threshold": 0.894
+    },
+    "static": {
+      "code": 4
+    }
+  },
+  "model_names": [
+    "ResNet18",
+    "MobileNetV3-S",
+    "EfficientNetB0"
+  ],
+  "model_cost_ms": [
+    2.8622454999833735,
+    3.7940134999985275,
+    5.314025500041453
+  ],
+  "model_flops": [
+    3628146688.0,
+    113023096.0,
+    771638464.0
+  ],
+  "rl": {
+    "mode": "budget_and_accuracy_targets_met_on_validation",
+    "target_met_validation": true,
+    "reference_accuracy": 0.9566666666666667,
+    "accuracy_floor": 0.9466666666666667,
+    "eligible_candidates": 23,
+    "selected": {
+      "count": 300,
+      "accuracy": 0.96,
+      "correct_count": 288,
+      "nll": 0.19321846157165123,
+      "brier": 0.0764560353871234,
+      "ece": 0.03264411908681502,
+      "ece_bins": 15,
+      "error_auroc": 0.8431712962962963,
+      "aurc": 0.00879326187320153,
+      "risk_at_80": 0.0125,
+      "calls": 1.3133333333333332,
+      "estimated_model_ms": 5.303795423341171,
+      "cost_fraction": 0.44308014762145576,
+      "model_cost_reduction": 0.5569198523785442,
+      "call_counts": {
+        "1": 221,
+        "2": 64,
+        "3": 15
+      },
+      "counted_model_flops": 535715335.5733333,
+      "counted_flop_fraction": 0.11870997085035759,
+      "candidate": 23,
+      "initial": 1,
+      "initial_model": "MobileNetV3-S",
+      "cost_weight": 0.3,
+      "seed": 31
+    }
+  },
+  "confidence": {
+    "mode": "budget_and_accuracy_targets_met_on_validation",
+    "target_met_validation": true,
+    "reference_accuracy": 0.9566666666666667,
+    "accuracy_floor": 0.9466666666666667,
+    "eligible_candidates": 65,
+    "selected": {
+      "count": 300,
+      "accuracy": 0.9566666666666667,
+      "correct_count": 287,
+      "nll": 0.16852965738668566,
+      "brier": 0.07764538939777742,
+      "ece": 0.03257149605962637,
+      "ece_bins": 15,
+      "error_auroc": 0.9112838381131063,
+      "aurc": 0.0052686569351843736,
+      "risk_at_80": 0.004166666666666667,
+      "calls": 1.3133333333333332,
+      "estimated_model_ms": 6.356839410038617,
+      "cost_fraction": 0.531051656293233,
+      "model_cost_reduction": 0.46894834370676697,
+      "call_counts": {
+        "1": 253,
+        "2": 0,
+        "3": 47
+      },
+      "counted_model_flops": 1357755063.4933333,
+      "counted_flop_fraction": 0.30086699653039045,
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "threshold": 0.894
+    }
+  },
+  "static": {
+    "mode": "budget_and_accuracy_targets_met_on_validation",
+    "target_met_validation": true,
+    "reference_accuracy": 0.9566666666666667,
+    "accuracy_floor": 0.9466666666666667,
+    "eligible_candidates": 1,
+    "selected": {
+      "count": 300,
+      "accuracy": 0.9533333333333334,
+      "correct_count": 286,
+      "nll": 0.17886104649648152,
+      "brier": 0.08618787290456635,
+      "ece": 0.03237107227953793,
+      "ece_bins": 15,
+      "error_auroc": 0.9018481518481519,
+      "aurc": 0.006180594897660735,
+      "risk_at_80": 0.004166666666666667,
+      "calls": 1.0,
+      "estimated_model_ms": 5.314025500041453,
+      "cost_fraction": 0.4439347703081815,
+      "model_cost_reduction": 0.5560652296918185,
+      "call_counts": {
+        "1": 300,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 771638464.0,
+      "counted_flop_fraction": 0.1709885334352456,
+      "code": 4,
+      "models": [
+        2
+      ]
+    }
+  },
+  "dense_validation": {
+    "count": 300,
+    "accuracy": 0.9566666666666667,
+    "correct_count": 287,
+    "nll": 0.17087853010297688,
+    "brier": 0.07909829530285775,
+    "ece": 0.032908106738046936,
+    "ece_bins": 15,
+    "error_auroc": 0.9067274189225409,
+    "aurc": 0.005476281674052621,
+    "risk_at_80": 0.004166666666666667,
+    "calls": 3.0,
+    "estimated_model_ms": 11.970284500023354,
+    "cost_fraction": 1.0,
+    "model_cost_reduction": 0.0,
+    "call_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 300
+    },
+    "counted_model_flops": 4512808248.0,
+    "counted_flop_fraction": 1.0
+  },
+  "selected_before_test_scoring_epoch": 1796785853.0719233
+}

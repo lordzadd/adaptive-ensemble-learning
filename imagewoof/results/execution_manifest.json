@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "provider": "Modal",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "python": "3.13.18",
+  "source_sha256": {
+    "run_combined.py": "616500d51768178f7d5ed7930fbb1a4b3c9435440cd3aa6025b0243f4e58228e",
+    "adaptive_policy.py": "bd734d47fc964f0bd683c71b76c3110fe05624ce99def3c62049cc29c49e5ca1",
+    "test_adaptive_policy.py": "f37d85d27c64f42ad8ddbeecf08b7cb7795eefc1d5c2e51f8c4cf5bcc61058b5",
+    "source_notebook.ipynb": "aae064445bd2bb6171f6a01fe344e1e4c4f5ea03f376609e7c503d75687c8528"
+  },
+  "started_epoch": 1796785564.1248207,
+  "finished_epoch": 1796785872.3227146,
+  "wall_seconds": 308.1978940963745,
+  "precision": "IEEE float32",
+  "behavior_tests_run": 11,
+  "behavior_tests_passed": true,
+  "modal_task_id": "ta-01M9CC7M5P5EKSDJ6DSHNHP75R"
+}

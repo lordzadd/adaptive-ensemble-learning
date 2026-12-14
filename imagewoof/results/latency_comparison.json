@@ -1,0 +1,43 @@
+{
+  "n_images": 128,
+  "repeats_per_image": 3,
+  "resamples": 3000,
+  "seed": 20261208,
+  "definition": "One minus ratio of arithmetic mean elapsed times.",
+  "bootstrap": "Paired resampling of images after averaging their three repeats.",
+  "boundary": "One device and one execution session. Intervals do not cover hardware or session variation.",
+  "methods": {
+    "Adaptive RL": {
+      "mean_ms": 6.475158510415172,
+      "reduction_vs_dense": 0.4797825921649763,
+      "paired_image_bootstrap_95ci": [
+        0.43951793836287095,
+        0.5180412964841025
+      ]
+    },
+    "Confidence cascade": {
+      "mean_ms": 7.291593494790879,
+      "reduction_vs_dense": 0.4141898054317097,
+      "paired_image_bootstrap_95ci": [
+        0.3740222473079327,
+        0.4511106282203645
+      ]
+    },
+    "Dense UQ gate": {
+      "mean_ms": 12.447023903645754,
+      "reduction_vs_dense": 0.0,
+      "paired_image_bootstrap_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "Single EfficientNetB0": {
+      "mean_ms": 5.814245375000157,
+      "reduction_vs_dense": 0.5328806773402954,
+      "paired_image_bootstrap_95ci": [
+        0.5315567187658169,
+        0.5342097252276191
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "n_images": 128,
+  "repeats": 3,
+  "method_order": "randomized per image/repeat",
+  "max_probability_error": {
+    "Adaptive RL": 2.052565259980099e-06,
+    "Confidence cascade": 2.0433455742985274e-06,
+    "Dense UQ gate": 2.0433455742985274e-06,
+    "Single EfficientNetB0": 2.043345109781214e-06
+  },
+  "query_masks_match": true,
+  "controller_and_gate_overhead_included": true,
+  "methods": {
+    "Adaptive RL": {
+      "median_ms": 4.811941499980321,
+      "p95_ms": 11.644714650020658,
+      "mean_ms": 6.475158510415173
+    },
+    "Confidence cascade": {
+      "median_ms": 6.076110000009294,
+      "p95_ms": 13.393247799990604,
+      "mean_ms": 7.291593494790878
+    },
+    "Dense UQ gate": {
+      "median_ms": 12.447724999987031,
+      "p95_ms": 13.037687999988634,
+      "mean_ms": 12.447023903645752
+    },
+    "Single EfficientNetB0": {
+      "median_ms": 5.79381150001268,
+      "p95_ms": 6.241845099970078,
+      "mean_ms": 5.814245375000156
+    }
+  }
+}

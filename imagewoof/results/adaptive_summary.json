@@ -1,0 +1,1968 @@
+{
+  "selection": {
+    "selection_rule": {
+      "target_cost_fraction": 0.63,
+      "accuracy_tolerance": 0.01,
+      "reference": "Dense UQ gate validation accuracy",
+      "eligible_order": "highest accuracy, then lowest NLL, then lowest cost",
+      "fallback": "within accuracy floor: lowest cost then highest accuracy then NLL; otherwise highest accuracy then lowest NLL then lowest cost",
+      "selection_split": "valid"
+    },
+    "choices": {
+      "rl": {
+        "initial": 1,
+        "candidate": 23,
+        "cost_weight": 0.3,
+        "seed": 31
+      },
+      "confidence": {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "threshold": 0.894
+      },
+      "static": {
+        "code": 4
+      }
+    },
+    "model_names": [
+      "ResNet18",
+      "MobileNetV3-S",
+      "EfficientNetB0"
+    ],
+    "model_cost_ms": [
+      2.8622454999833735,
+      3.7940134999985275,
+      5.314025500041453
+    ],
+    "model_flops": [
+      3628146688.0,
+      113023096.0,
+      771638464.0
+    ],
+    "rl": {
+      "mode": "budget_and_accuracy_targets_met_on_validation",
+      "target_met_validation": true,
+      "reference_accuracy": 0.9566666666666667,
+      "accuracy_floor": 0.9466666666666667,
+      "eligible_candidates": 23,
+      "selected": {
+        "count": 300,
+        "accuracy": 0.96,
+        "correct_count": 288,
+        "nll": 0.19321846157165123,
+        "brier": 0.0764560353871234,
+        "ece": 0.03264411908681502,
+        "ece_bins": 15,
+        "error_auroc": 0.8431712962962963,
+        "aurc": 0.00879326187320153,
+        "risk_at_80": 0.0125,
+        "calls": 1.3133333333333332,
+        "estimated_model_ms": 5.303795423341171,
+        "cost_fraction": 0.44308014762145576,
+        "model_cost_reduction": 0.5569198523785442,
+        "call_counts": {
+          "1": 221,
+          "2": 64,
+          "3": 15
+        },
+        "counted_model_flops": 535715335.5733333,
+        "counted_flop_fraction": 0.11870997085035759,
+        "candidate": 23,
+        "initial": 1,
+        "initial_model": "MobileNetV3-S",
+        "cost_weight": 0.3,
+        "seed": 31
+      }
+    },
+    "confidence": {
+      "mode": "budget_and_accuracy_targets_met_on_validation",
+      "target_met_validation": true,
+      "reference_accuracy": 0.9566666666666667,
+      "accuracy_floor": 0.9466666666666667,
+      "eligible_candidates": 65,
+      "selected": {
+        "count": 300,
+        "accuracy": 0.9566666666666667,
+        "correct_count": 287,
+        "nll": 0.16852965738668566,
+        "brier": 0.07764538939777742,
+        "ece": 0.03257149605962637,
+        "ece_bins": 15,
+        "error_auroc": 0.9112838381131063,
+        "aurc": 0.0052686569351843736,
+        "risk_at_80": 0.004166666666666667,
+        "calls": 1.3133333333333332,
+        "estimated_model_ms": 6.356839410038617,
+        "cost_fraction": 0.531051656293233,
+        "model_cost_reduction": 0.46894834370676697,
+        "call_counts": {
+          "1": 253,
+          "2": 0,
+          "3": 47
+        },
+        "counted_model_flops": 1357755063.4933333,
+        "counted_flop_fraction": 0.30086699653039045,
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "threshold": 0.894
+      }
+    },
+    "static": {
+      "mode": "budget_and_accuracy_targets_met_on_validation",
+      "target_met_validation": true,
+      "reference_accuracy": 0.9566666666666667,
+      "accuracy_floor": 0.9466666666666667,
+      "eligible_candidates": 1,
+      "selected": {
+        "count": 300,
+        "accuracy": 0.9533333333333334,
+        "correct_count": 286,
+        "nll": 0.17886104649648152,
+        "brier": 0.08618787290456635,
+        "ece": 0.03237107227953793,
+        "ece_bins": 15,
+        "error_auroc": 0.9018481518481519,
+        "aurc": 0.006180594897660735,
+        "risk_at_80": 0.004166666666666667,
+        "calls": 1.0,
+        "estimated_model_ms": 5.314025500041453,
+        "cost_fraction": 0.4439347703081815,
+        "model_cost_reduction": 0.5560652296918185,
+        "call_counts": {
+          "1": 300,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 771638464.0,
+        "counted_flop_fraction": 0.1709885334352456,
+        "code": 4,
+        "models": [
+          2
+        ]
+      }
+    },
+    "dense_validation": {
+      "count": 300,
+      "accuracy": 0.9566666666666667,
+      "correct_count": 287,
+      "nll": 0.17087853010297688,
+      "brier": 0.07909829530285775,
+      "ece": 0.032908106738046936,
+      "ece_bins": 15,
+      "error_auroc": 0.9067274189225409,
+      "aurc": 0.005476281674052621,
+      "risk_at_80": 0.004166666666666667,
+      "calls": 3.0,
+      "estimated_model_ms": 11.970284500023354,
+      "cost_fraction": 1.0,
+      "model_cost_reduction": 0.0,
+      "call_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 300
+      },
+      "counted_model_flops": 4512808248.0,
+      "counted_flop_fraction": 1.0
+    },
+    "selected_before_test_scoring_epoch": 1796785853.0719233
+  },
+  "rl_configuration": {
+    "lambdas": [
+      0.0,
+      0.03,
+      0.1,
+      0.3
+    ],
+    "seeds": [
+      7,
+      19,
+      31
+    ],
+    "initial_experts": [
+      0,
+      1,
+      2
+    ],
+    "steps": 1500,
+    "batch_size": 128,
+    "hidden": 32,
+    "learning_rate": 0.002,
+    "entropy_bonus": 0.005
+  },
+  "confidence_threshold_grid": [
+    0.0,
+    0.35,
+    0.382,
+    0.414,
+    0.44599999999999995,
+    0.478,
+    0.51,
+    0.542,
+    0.574,
+    0.606,
+    0.638,
+    0.6699999999999999,
+    0.702,
+    0.734,
+    0.766,
+    0.798,
+    0.83,
+    0.862,
+    0.894,
+    0.926,
+    0.958,
+    0.99,
+    1.01
+  ],
+  "masked_gate": {
+    "seed": 2026,
+    "max_epochs": 150,
+    "patience": 20,
+    "batch_size": 128,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0001,
+    "feature_dim": 45,
+    "hidden_layers": [
+      64,
+      64
+    ],
+    "training_mask_sampling": "uniform over seven nonempty masks",
+    "validation": "mean CE over all seven subsets",
+    "single_mask": "exact queried expert",
+    "full_mask": "frozen original dense UQ gate",
+    "best_epoch": 48,
+    "best_validation_nll": 0.22100740458284104,
+    "history": [
+      {
+        "epoch": 1,
+        "train_nll": 0.21937205828726292,
+        "validation_mean_subset_nll": 0.22969152671950205
+      },
+      {
+        "epoch": 2,
+        "train_nll": 0.2167685143649578,
+        "validation_mean_subset_nll": 0.22793621463435038
+      },
+      {
+        "epoch": 3,
+        "train_nll": 0.2261635586619377,
+        "validation_mean_subset_nll": 0.22595040500164032
+      },
+      {
+        "epoch": 4,
+        "train_nll": 0.21327506750822067,
+        "validation_mean_subset_nll": 0.22431315907410213
+      },
+      {
+        "epoch": 5,
+        "train_nll": 0.2163531892001629,
+        "validation_mean_subset_nll": 0.22409533177103316
+      },
+      {
+        "epoch": 6,
+        "train_nll": 0.21313253976404667,
+        "validation_mean_subset_nll": 0.22413807468754904
+      },
+      {
+        "epoch": 7,
+        "train_nll": 0.20118670538067818,
+        "validation_mean_subset_nll": 0.2244410855429513
+      },
+      {
+        "epoch": 8,
+        "train_nll": 0.21911664679646492,
+        "validation_mean_subset_nll": 0.22399948324475968
+      },
+      {
+        "epoch": 9,
+        "train_nll": 0.19923226907849312,
+        "validation_mean_subset_nll": 0.2237618863582611
+      },
+      {
+        "epoch": 10,
+        "train_nll": 0.21966761350631714,
+        "validation_mean_subset_nll": 0.22359835037163325
+      },
+      {
+        "epoch": 11,
+        "train_nll": 0.2142982967197895,
+        "validation_mean_subset_nll": 0.22362402294363296
+      },
+      {
+        "epoch": 12,
+        "train_nll": 0.20926424860954285,
+        "validation_mean_subset_nll": 0.22395593140806472
+      },
+      {
+        "epoch": 13,
+        "train_nll": 0.1961433533579111,
+        "validation_mean_subset_nll": 0.22452170295374735
+      },
+      {
+        "epoch": 14,
+        "train_nll": 0.21319179609417915,
+        "validation_mean_subset_nll": 0.2239703003849302
+      },
+      {
+        "epoch": 15,
+        "train_nll": 0.22266713343560696,
+        "validation_mean_subset_nll": 0.22352167751107896
+      },
+      {
+        "epoch": 16,
+        "train_nll": 0.2199296709150076,
+        "validation_mean_subset_nll": 0.22339887065546854
+      },
+      {
+        "epoch": 17,
+        "train_nll": 0.21607378125190735,
+        "validation_mean_subset_nll": 0.2233357493366514
+      },
+      {
+        "epoch": 18,
+        "train_nll": 0.2248529028147459,
+        "validation_mean_subset_nll": 0.22340366031442369
+      },
+      {
+        "epoch": 19,
+        "train_nll": 0.2033796589821577,
+        "validation_mean_subset_nll": 0.22370490857533046
+      },
+      {
+        "epoch": 20,
+        "train_nll": 0.20282974187284708,
+        "validation_mean_subset_nll": 0.22345538224492753
+      },
+      {
+        "epoch": 21,
+        "train_nll": 0.18850598856806755,
+        "validation_mean_subset_nll": 0.22321563746247972
+      },
+      {
+        "epoch": 22,
+        "train_nll": 0.21253487654030323,
+        "validation_mean_subset_nll": 0.22315203504902975
+      },
+      {
+        "epoch": 23,
+        "train_nll": 0.2048555165529251,
+        "validation_mean_subset_nll": 0.22345271919454848
+      },
+      {
+        "epoch": 24,
+        "train_nll": 0.20824944786727428,
+        "validation_mean_subset_nll": 0.22401767330510275
+      },
+      {
+        "epoch": 25,
+        "train_nll": 0.21146798972040415,
+        "validation_mean_subset_nll": 0.2235018823828016
+      },
+      {
+        "epoch": 26,
+        "train_nll": 0.20656631141901016,
+        "validation_mean_subset_nll": 0.22298123793942587
+      },
+      {
+        "epoch": 27,
+        "train_nll": 0.20567075535655022,
+        "validation_mean_subset_nll": 0.22249159855501993
+      },
+      {
+        "epoch": 28,
+        "train_nll": 0.20760762132704258,
+        "validation_mean_subset_nll": 0.22230079344340734
+      },
+      {
+        "epoch": 29,
+        "train_nll": 0.1967881266027689,
+        "validation_mean_subset_nll": 0.2221838022981371
+      },
+      {
+        "epoch": 30,
+        "train_nll": 0.20054699666798115,
+        "validation_mean_subset_nll": 0.2220142717872347
+      },
+      {
+        "epoch": 31,
+        "train_nll": 0.2023186320438981,
+        "validation_mean_subset_nll": 0.2233705541917256
+      },
+      {
+        "epoch": 32,
+        "train_nll": 0.22409447841346264,
+        "validation_mean_subset_nll": 0.22214141275201524
+      },
+      {
+        "epoch": 33,
+        "train_nll": 0.19665636867284775,
+        "validation_mean_subset_nll": 0.22224523552826472
+      },
+      {
+        "epoch": 34,
+        "train_nll": 0.20784208178520203,
+        "validation_mean_subset_nll": 0.2220622854573386
+      },
+      {
+        "epoch": 35,
+        "train_nll": 0.21442602388560772,
+        "validation_mean_subset_nll": 0.22190443745681218
+      },
+      {
+        "epoch": 36,
+        "train_nll": 0.2012424599379301,
+        "validation_mean_subset_nll": 0.22184427082538605
+      },
+      {
+        "epoch": 37,
+        "train_nll": 0.19464092794805765,
+        "validation_mean_subset_nll": 0.2219401470252446
+      },
+      {
+        "epoch": 38,
+        "train_nll": 0.2089355606585741,
+        "validation_mean_subset_nll": 0.22300358968121664
+      },
+      {
+        "epoch": 39,
+        "train_nll": 0.21718637086451054,
+        "validation_mean_subset_nll": 0.22157087922096252
+      },
+      {
+        "epoch": 40,
+        "train_nll": 0.1958200316876173,
+        "validation_mean_subset_nll": 0.2215304630143302
+      },
+      {
+        "epoch": 41,
+        "train_nll": 0.1927907196804881,
+        "validation_mean_subset_nll": 0.2215707493679864
+      },
+      {
+        "epoch": 42,
+        "train_nll": 0.21102996170520782,
+        "validation_mean_subset_nll": 0.22208921824182784
+      },
+      {
+        "epoch": 43,
+        "train_nll": 0.2139810174703598,
+        "validation_mean_subset_nll": 0.2212403884955815
+      },
+      {
+        "epoch": 44,
+        "train_nll": 0.19305258803069592,
+        "validation_mean_subset_nll": 0.22123238231454576
+      },
+      {
+        "epoch": 45,
+        "train_nll": 0.21908431500196457,
+        "validation_mean_subset_nll": 0.22212587935583933
+      },
+      {
+        "epoch": 46,
+        "train_nll": 0.20223837718367577,
+        "validation_mean_subset_nll": 0.22198196181229182
+      },
+      {
+        "epoch": 47,
+        "train_nll": 0.21444385685026646,
+        "validation_mean_subset_nll": 0.22130982364927018
+      },
+      {
+        "epoch": 48,
+        "train_nll": 0.20503921620547771,
+        "validation_mean_subset_nll": 0.22100740458284104
+      },
+      {
+        "epoch": 49,
+        "train_nll": 0.1862240806221962,
+        "validation_mean_subset_nll": 0.222030371427536
+      },
+      {
+        "epoch": 50,
+        "train_nll": 0.19165455922484398,
+        "validation_mean_subset_nll": 0.2212275756256921
+      },
+      {
+        "epoch": 51,
+        "train_nll": 0.22306787222623825,
+        "validation_mean_subset_nll": 0.22111332416534424
+      },
+      {
+        "epoch": 52,
+        "train_nll": 0.20373570919036865,
+        "validation_mean_subset_nll": 0.22209384824548448
+      },
+      {
+        "epoch": 53,
+        "train_nll": 0.21566907688975334,
+        "validation_mean_subset_nll": 0.2224176973104477
+      },
+      {
+        "epoch": 54,
+        "train_nll": 0.21481018885970116,
+        "validation_mean_subset_nll": 0.22149371675082616
+      },
+      {
+        "epoch": 55,
+        "train_nll": 0.20121250301599503,
+        "validation_mean_subset_nll": 0.22143182158470154
+      },
+      {
+        "epoch": 56,
+        "train_nll": 0.2176422644406557,
+        "validation_mean_subset_nll": 0.2217354497739247
+      },
+      {
+        "epoch": 57,
+        "train_nll": 0.20589991100132465,
+        "validation_mean_subset_nll": 0.22208085230418614
+      },
+      {
+        "epoch": 58,
+        "train_nll": 0.20597334578633308,
+        "validation_mean_subset_nll": 0.22108153147356852
+      },
+      {
+        "epoch": 59,
+        "train_nll": 0.19440353382378817,
+        "validation_mean_subset_nll": 0.22139005150113786
+      },
+      {
+        "epoch": 60,
+        "train_nll": 0.21077974513173103,
+        "validation_mean_subset_nll": 0.22343899309635162
+      },
+      {
+        "epoch": 61,
+        "train_nll": 0.21254006400704384,
+        "validation_mean_subset_nll": 0.22324335149356297
+      },
+      {
+        "epoch": 62,
+        "train_nll": 0.2002675849944353,
+        "validation_mean_subset_nll": 0.22294684180191585
+      },
+      {
+        "epoch": 63,
+        "train_nll": 0.20506223291158676,
+        "validation_mean_subset_nll": 0.22259079771382467
+      },
+      {
+        "epoch": 64,
+        "train_nll": 0.19828887283802032,
+        "validation_mean_subset_nll": 0.22212977281638555
+      },
+      {
+        "epoch": 65,
+        "train_nll": 0.194417804479599,
+        "validation_mean_subset_nll": 0.2222294615847724
+      },
+      {
+        "epoch": 66,
+        "train_nll": 0.1951036062091589,
+        "validation_mean_subset_nll": 0.22161226400307246
+      },
+      {
+        "epoch": 67,
+        "train_nll": 0.20497745461761951,
+        "validation_mean_subset_nll": 0.22209332883358002
+      },
+      {
+        "epoch": 68,
+        "train_nll": 0.20527999103069305,
+        "validation_mean_subset_nll": 0.221719462956701
+      }
+    ]
+  },
+  "model_names": [
+    "ResNet18",
+    "MobileNetV3-S",
+    "EfficientNetB0"
+  ],
+  "model_cost_ms": [
+    2.8622454999833735,
+    3.7940134999985275,
+    5.314025500041453
+  ],
+  "model_flops": [
+    3628146688.0,
+    113023096.0,
+    771638464.0
+  ],
+  "splits": {
+    "train": 1000,
+    "valid": 300,
+    "temp": 300,
+    "conformal": 500,
+    "test": 800,
+    "controller": 1000,
+    "confirm": 600
+  },
+  "test": [
+    {
+      "count": 800,
+      "accuracy": 0.94625,
+      "correct_count": 757,
+      "nll": 0.16764279644801558,
+      "brier": 0.07855811170930435,
+      "ece": 0.019698295511611463,
+      "ece_bins": 15,
+      "error_auroc": 0.9178212650917023,
+      "aurc": 0.007095097477691561,
+      "risk_at_80": 0.0078125,
+      "calls": 1.3525,
+      "estimated_model_ms": 5.498647613759147,
+      "cost_fraction": 0.4593581392111791,
+      "model_cost_reduction": 0.5406418607888209,
+      "call_counts": {
+        "1": 561,
+        "2": 196,
+        "3": 43
+      },
+      "counted_model_flops": 581410594.96,
+      "counted_flop_fraction": 0.12883565243829523,
+      "method": "Adaptive RL",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.00125,
+        "accuracy_difference_95ci": [
+          -0.0075,
+          0.005
+        ],
+        "model_cost_reduction": 0.5406418607888208,
+        "model_cost_reduction_95ci": [
+          0.5251448139336531,
+          0.5561399792180913
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": true,
+      "calibrated": {
+        "count": 800,
+        "accuracy": 0.94625,
+        "correct_count": 757,
+        "nll": 0.1656786064253132,
+        "brier": 0.07749487653274173,
+        "ece": 0.012939963700832889,
+        "ece_bins": 15,
+        "error_auroc": 0.9185892906515929,
+        "aurc": 0.007043610797070484,
+        "risk_at_80": 0.009375,
+        "calls": 1.3525,
+        "estimated_model_ms": 5.498647613759147,
+        "cost_fraction": 0.4593581392111791,
+        "model_cost_reduction": 0.5406418607888209,
+        "call_counts": {
+          "1": 561,
+          "2": 196,
+          "3": 43
+        },
+        "counted_model_flops": 581410594.96,
+        "counted_flop_fraction": 0.12883565243829523
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.9025,
+          "mean_set_size": 0.9275,
+          "singleton_rate": 0.9275,
+          "empty_rate": 0.0725
+        },
+        "0.95": {
+          "coverage": 0.94,
+          "mean_set_size": 0.97625,
+          "singleton_rate": 0.97625,
+          "empty_rate": 0.02375
+        }
+      }
+    },
+    {
+      "count": 800,
+      "accuracy": 0.9475,
+      "correct_count": 758,
+      "nll": 0.1512458466968533,
+      "brier": 0.0745521134197632,
+      "ece": 0.022539539672182803,
+      "ece_bins": 15,
+      "error_auroc": 0.9371780374418898,
+      "aurc": 0.005153058487088235,
+      "risk_at_80": 0.00625,
+      "calls": 1.38125,
+      "estimated_model_ms": 6.583457226913013,
+      "cost_fraction": 0.5499833547732444,
+      "model_cost_reduction": 0.45001664522675555,
+      "call_counts": {
+        "1": 647,
+        "2": 1,
+        "3": 152
+      },
+      "counted_model_flops": 1482602001.83,
+      "counted_flop_fraction": 0.32853201828087064,
+      "method": "Confidence cascade",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": 0.0,
+        "accuracy_difference_95ci": [
+          0.0,
+          0.0
+        ],
+        "model_cost_reduction": 0.45001664522675566,
+        "model_cost_reduction_95ci": [
+          0.4358161237709628,
+          0.4643144667926685
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": true,
+      "calibrated": {
+        "count": 800,
+        "accuracy": 0.9475,
+        "correct_count": 758,
+        "nll": 0.14925402686029943,
+        "brier": 0.07402093177606156,
+        "ece": 0.01790534636436869,
+        "ece_bins": 15,
+        "error_auroc": 0.9376806131423546,
+        "aurc": 0.005126989923363735,
+        "risk_at_80": 0.00625,
+        "calls": 1.38125,
+        "estimated_model_ms": 6.583457226913013,
+        "cost_fraction": 0.5499833547732444,
+        "model_cost_reduction": 0.45001664522675555,
+        "call_counts": {
+          "1": 647,
+          "2": 1,
+          "3": 152
+        },
+        "counted_model_flops": 1482602001.83,
+        "counted_flop_fraction": 0.32853201828087064
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.905,
+          "mean_set_size": 0.9275,
+          "singleton_rate": 0.9275,
+          "empty_rate": 0.0725
+        },
+        "0.95": {
+          "coverage": 0.95625,
+          "mean_set_size": 1.00375,
+          "singleton_rate": 0.97625,
+          "empty_rate": 0.01
+        }
+      }
+    },
+    {
+      "count": 800,
+      "accuracy": 0.945,
+      "correct_count": 756,
+      "nll": 0.1614968860974044,
+      "brier": 0.0818237696877075,
+      "ece": 0.023336697290481746,
+      "ece_bins": 15,
+      "error_auroc": 0.9306457431457432,
+      "aurc": 0.005822307645244976,
+      "risk_at_80": 0.0078125,
+      "calls": 1.0,
+      "estimated_model_ms": 5.314025500041453,
+      "cost_fraction": 0.4439347703081815,
+      "model_cost_reduction": 0.5560652296918185,
+      "call_counts": {
+        "1": 800,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 771638464.0,
+      "counted_flop_fraction": 0.1709885334352456,
+      "method": "Static subset",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.0025,
+        "accuracy_difference_95ci": [
+          -0.01,
+          0.00375
+        ],
+        "model_cost_reduction": 0.5560652296918187,
+        "model_cost_reduction_95ci": [
+          0.5560652296918187,
+          0.5560652296918187
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": true,
+      "calibrated": {
+        "count": 800,
+        "accuracy": 0.945,
+        "correct_count": 756,
+        "nll": 0.15834442323517364,
+        "brier": 0.08103970526708315,
+        "ece": 0.01841045011130532,
+        "ece_bins": 15,
+        "error_auroc": 0.9312770562770563,
+        "aurc": 0.005785391149374183,
+        "risk_at_80": 0.009375,
+        "calls": 1.0,
+        "estimated_model_ms": 5.314025500041453,
+        "cost_fraction": 0.4439347703081815,
+        "model_cost_reduction": 0.5560652296918185,
+        "call_counts": {
+          "1": 800,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 771638464.0,
+        "counted_flop_fraction": 0.1709885334352456
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.89875,
+          "mean_set_size": 0.92625,
+          "singleton_rate": 0.92625,
+          "empty_rate": 0.07375
+        },
+        "0.95": {
+          "coverage": 0.94625,
+          "mean_set_size": 0.995,
+          "singleton_rate": 0.98,
+          "empty_rate": 0.0125
+        }
+      }
+    },
+    {
+      "count": 800,
+      "accuracy": 0.9475,
+      "correct_count": 758,
+      "nll": 0.1508373062713683,
+      "brier": 0.07428680411037693,
+      "ece": 0.023590346016720654,
+      "ece_bins": 15,
+      "error_auroc": 0.9389056414122378,
+      "aurc": 0.005059720728222996,
+      "risk_at_80": 0.00625,
+      "calls": 3.0,
+      "estimated_model_ms": 11.970284500023354,
+      "cost_fraction": 1.0,
+      "model_cost_reduction": 0.0,
+      "call_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 800
+      },
+      "counted_model_flops": 4512808248.0,
+      "counted_flop_fraction": 1.0,
+      "method": "Dense UQ gate",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": 0.0,
+        "accuracy_difference_95ci": [
+          0.0,
+          0.0
+        ],
+        "model_cost_reduction": 0.0,
+        "model_cost_reduction_95ci": [
+          0.0,
+          0.0
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": false,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": false,
+      "calibrated": {
+        "count": 800,
+        "accuracy": 0.9475,
+        "correct_count": 758,
+        "nll": 0.14837678613170374,
+        "brier": 0.07360410141551546,
+        "ece": 0.018409825034051877,
+        "ece_bins": 15,
+        "error_auroc": 0.9395338610378188,
+        "aurc": 0.005023141410222384,
+        "risk_at_80": 0.00625,
+        "calls": 3.0,
+        "estimated_model_ms": 11.970284500023354,
+        "cost_fraction": 1.0,
+        "model_cost_reduction": 0.0,
+        "call_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 800
+        },
+        "counted_model_flops": 4512808248.0,
+        "counted_flop_fraction": 1.0
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.905,
+          "mean_set_size": 0.9275,
+          "singleton_rate": 0.9275,
+          "empty_rate": 0.0725
+        },
+        "0.95": {
+          "coverage": 0.95625,
+          "mean_set_size": 1.00375,
+          "singleton_rate": 0.97625,
+          "empty_rate": 0.01
+        }
+      }
+    },
+    {
+      "count": 800,
+      "accuracy": 0.935,
+      "correct_count": 748,
+      "nll": 0.21033214135868356,
+      "brier": 0.10548844198139687,
+      "ece": 0.038751020529236506,
+      "ece_bins": 15,
+      "error_auroc": 0.9050802139037433,
+      "aurc": 0.009387879405010452,
+      "risk_at_80": 0.009375,
+      "calls": 3.0,
+      "estimated_model_ms": 11.970284500023354,
+      "cost_fraction": 1.0,
+      "model_cost_reduction": 0.0,
+      "call_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 800
+      },
+      "counted_model_flops": 4512808248.0,
+      "counted_flop_fraction": 1.0,
+      "method": "Uniform ensemble",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.0125,
+        "accuracy_difference_95ci": [
+          -0.02375,
+          -0.00125
+        ],
+        "model_cost_reduction": 0.0,
+        "model_cost_reduction_95ci": [
+          0.0,
+          0.0
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": false,
+      "within_one_point_dense_accuracy": false,
+      "joint_target_met": false,
+      "calibrated": {
+        "count": 800,
+        "accuracy": 0.935,
+        "correct_count": 748,
+        "nll": 0.20104678765478254,
+        "brier": 0.10154832222654597,
+        "ece": 0.02065506697544318,
+        "ece_bins": 15,
+        "error_auroc": 0.9069313039901276,
+        "aurc": 0.00925355721679391,
+        "risk_at_80": 0.0109375,
+        "calls": 3.0,
+        "estimated_model_ms": 11.970284500023354,
+        "cost_fraction": 1.0,
+        "model_cost_reduction": 0.0,
+        "call_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 800
+        },
+        "counted_model_flops": 4512808248.0,
+        "counted_flop_fraction": 1.0
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.88625,
+          "mean_set_size": 0.92125,
+          "singleton_rate": 0.92125,
+          "empty_rate": 0.07875
+        },
+        "0.95": {
+          "coverage": 0.945,
+          "mean_set_size": 1.0275,
+          "singleton_rate": 0.9575,
+          "empty_rate": 0.0075
+        }
+      }
+    },
+    {
+      "count": 800,
+      "accuracy": 0.90125,
+      "correct_count": 721,
+      "nll": 0.277127918599639,
+      "brier": 0.1392854610440065,
+      "ece": 0.023785160166358947,
+      "ece_bins": 15,
+      "error_auroc": 0.9021050229112169,
+      "aurc": 0.016496668259407352,
+      "risk_at_80": 0.0328125,
+      "calls": 1.0,
+      "estimated_model_ms": 2.8622454999833735,
+      "cost_fraction": 0.23911257079794465,
+      "model_cost_reduction": 0.7608874292020553,
+      "call_counts": {
+        "1": 800,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 3628146688.0,
+      "counted_flop_fraction": 0.8039665079073397,
+      "method": "Single ResNet18",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.04625,
+        "accuracy_difference_95ci": [
+          -0.06375,
+          -0.02875
+        ],
+        "model_cost_reduction": 0.7608874292020554,
+        "model_cost_reduction_95ci": [
+          0.7608874292020554,
+          0.7608874292020554
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": false,
+      "joint_target_met": false,
+      "calibrated": {
+        "count": 800,
+        "accuracy": 0.90125,
+        "correct_count": 721,
+        "nll": 0.2789793803763537,
+        "brier": 0.1405287349573769,
+        "ece": 0.022936824695355514,
+        "ece_bins": 15,
+        "error_auroc": 0.9005600519672045,
+        "aurc": 0.016654047733046483,
+        "risk_at_80": 0.0359375,
+        "calls": 1.0,
+        "estimated_model_ms": 2.8622454999833735,
+        "cost_fraction": 0.23911257079794465,
+        "model_cost_reduction": 0.7608874292020553,
+        "call_counts": {
+          "1": 800,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 3628146688.0,
+        "counted_flop_fraction": 0.8039665079073397
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.9125,
+          "mean_set_size": 1.00625,
+          "singleton_rate": 0.94875,
+          "empty_rate": 0.0225
+        },
+        "0.95": {
+          "coverage": 0.94875,
+          "mean_set_size": 1.13875,
+          "singleton_rate": 0.85625,
+          "empty_rate": 0.0025
+        }
+      }
+    },
+    {
+      "count": 800,
+      "accuracy": 0.8825,
+      "correct_count": 706,
+      "nll": 0.32596842503736484,
+      "brier": 0.16408212282603452,
+      "ece": 0.0306333639588243,
+      "ece_bins": 15,
+      "error_auroc": 0.9108552829847508,
+      "aurc": 0.019046827234974407,
+      "risk_at_80": 0.0265625,
+      "calls": 1.0,
+      "estimated_model_ms": 3.7940134999985275,
+      "cost_fraction": 0.31695265889387386,
+      "model_cost_reduction": 0.6830473411061262,
+      "call_counts": {
+        "1": 800,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 113023096.0,
+      "counted_flop_fraction": 0.025044958657414684,
+      "method": "Single MobileNetV3-S",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.065,
+        "accuracy_difference_95ci": [
+          -0.085,
+          -0.04625
+        ],
+        "model_cost_reduction": 0.6830473411061262,
+        "model_cost_reduction_95ci": [
+          0.6830473411061262,
+          0.6830473411061262
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": false,
+      "joint_target_met": false,
+      "calibrated": {
+        "count": 800,
+        "accuracy": 0.8825,
+        "correct_count": 706,
+        "nll": 0.3224561641099177,
+        "brier": 0.16295939698098416,
+        "ece": 0.030533144889252944,
+        "ece_bins": 15,
+        "error_auroc": 0.9105991200048219,
+        "aurc": 0.019063439857134618,
+        "risk_at_80": 0.028125,
+        "calls": 1.0,
+        "estimated_model_ms": 3.7940134999985275,
+        "cost_fraction": 0.31695265889387386,
+        "model_cost_reduction": 0.6830473411061262,
+        "call_counts": {
+          "1": 800,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 113023096.0,
+        "counted_flop_fraction": 0.025044958657414684
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.88375,
+          "mean_set_size": 1.00125,
+          "singleton_rate": 0.95625,
+          "empty_rate": 0.02125
+        },
+        "0.95": {
+          "coverage": 0.94,
+          "mean_set_size": 1.15,
+          "singleton_rate": 0.85375,
+          "empty_rate": 0.0
+        }
+      }
+    },
+    {
+      "count": 800,
+      "accuracy": 0.945,
+      "correct_count": 756,
+      "nll": 0.1614968860974044,
+      "brier": 0.0818237696877075,
+      "ece": 0.023336697290481746,
+      "ece_bins": 15,
+      "error_auroc": 0.9306457431457432,
+      "aurc": 0.005822307645244976,
+      "risk_at_80": 0.0078125,
+      "calls": 1.0,
+      "estimated_model_ms": 5.314025500041453,
+      "cost_fraction": 0.4439347703081815,
+      "model_cost_reduction": 0.5560652296918185,
+      "call_counts": {
+        "1": 800,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 771638464.0,
+      "counted_flop_fraction": 0.1709885334352456,
+      "method": "Single EfficientNetB0",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.0025,
+        "accuracy_difference_95ci": [
+          -0.01,
+          0.00375
+        ],
+        "model_cost_reduction": 0.5560652296918187,
+        "model_cost_reduction_95ci": [
+          0.5560652296918187,
+          0.5560652296918187
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": true,
+      "calibrated": {
+        "count": 800,
+        "accuracy": 0.945,
+        "correct_count": 756,
+        "nll": 0.15834442323517364,
+        "brier": 0.08103970526708315,
+        "ece": 0.01841045011130532,
+        "ece_bins": 15,
+        "error_auroc": 0.9312770562770563,
+        "aurc": 0.005785391149374183,
+        "risk_at_80": 0.009375,
+        "calls": 1.0,
+        "estimated_model_ms": 5.314025500041453,
+        "cost_fraction": 0.4439347703081815,
+        "model_cost_reduction": 0.5560652296918185,
+        "call_counts": {
+          "1": 800,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 771638464.0,
+        "counted_flop_fraction": 0.1709885334352456
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.89875,
+          "mean_set_size": 0.92625,
+          "singleton_rate": 0.92625,
+          "empty_rate": 0.07375
+        },
+        "0.95": {
+          "coverage": 0.94625,
+          "mean_set_size": 0.995,
+          "singleton_rate": 0.98,
+          "empty_rate": 0.0125
+        }
+      }
+    }
+  ],
+  "confirm": [
+    {
+      "count": 600,
+      "accuracy": 0.9466666666666667,
+      "correct_count": 568,
+      "nll": 0.17149111429221156,
+      "brier": 0.08110468500291763,
+      "ece": 0.043242182523244715,
+      "ece_bins": 15,
+      "error_auroc": 0.8999229753521126,
+      "aurc": 0.008356143328271975,
+      "risk_at_80": 0.008333333333333333,
+      "calls": 1.3683333333333334,
+      "estimated_model_ms": 5.575635325842967,
+      "cost_fraction": 0.4657897083258204,
+      "model_cost_reduction": 0.5342102916741795,
+      "call_counts": {
+        "1": 418,
+        "2": 143,
+        "3": 39
+      },
+      "counted_model_flops": 601959686.2933333,
+      "counted_flop_fraction": 0.1333891566432302,
+      "method": "Adaptive RL",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": 0.0016666666666666668,
+        "accuracy_difference_95ci": [
+          -0.0033333333333333335,
+          0.008333333333333333
+        ],
+        "model_cost_reduction": 0.5342102916741795,
+        "model_cost_reduction_95ci": [
+          0.515652935147871,
+          0.5524834284867839
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": true,
+      "calibrated": {
+        "count": 600,
+        "accuracy": 0.9466666666666667,
+        "correct_count": 568,
+        "nll": 0.16866808850395765,
+        "brier": 0.07975080598174855,
+        "ece": 0.02760473978429007,
+        "ece_bins": 15,
+        "error_auroc": 0.9010233274647889,
+        "aurc": 0.008263887148743935,
+        "risk_at_80": 0.008333333333333333,
+        "calls": 1.3683333333333334,
+        "estimated_model_ms": 5.575635325842967,
+        "cost_fraction": 0.4657897083258204,
+        "model_cost_reduction": 0.5342102916741795,
+        "call_counts": {
+          "1": 418,
+          "2": 143,
+          "3": 39
+        },
+        "counted_model_flops": 601959686.2933333,
+        "counted_flop_fraction": 0.1333891566432302
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.8783333333333333,
+          "mean_set_size": 0.89,
+          "singleton_rate": 0.89,
+          "empty_rate": 0.11
+        },
+        "0.95": {
+          "coverage": 0.93,
+          "mean_set_size": 0.9766666666666667,
+          "singleton_rate": 0.9766666666666667,
+          "empty_rate": 0.023333333333333334
+        }
+      }
+    },
+    {
+      "count": 600,
+      "accuracy": 0.945,
+      "correct_count": 567,
+      "nll": 0.15452771125791478,
+      "brier": 0.08131385444197183,
+      "ece": 0.033299487519613105,
+      "ece_bins": 15,
+      "error_auroc": 0.9242157019934797,
+      "aurc": 0.00611985781812373,
+      "risk_at_80": 0.008333333333333333,
+      "calls": 1.3833333333333333,
+      "estimated_model_ms": 6.589808475037984,
+      "cost_fraction": 0.5505139393324467,
+      "model_cost_reduction": 0.44948606066755326,
+      "call_counts": {
+        "1": 485,
+        "2": 0,
+        "3": 115
+      },
+      "counted_model_flops": 1488696005.9333334,
+      "counted_flop_fraction": 0.32988239786015683,
+      "method": "Confidence cascade",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": 0.0,
+        "accuracy_difference_95ci": [
+          0.0,
+          0.0
+        ],
+        "model_cost_reduction": 0.44948606066755337,
+        "model_cost_reduction_95ci": [
+          0.4318773283939791,
+          0.46619118694287853
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": true,
+      "calibrated": {
+        "count": 600,
+        "accuracy": 0.945,
+        "correct_count": 567,
+        "nll": 0.15248333927701668,
+        "brier": 0.0809134255783952,
+        "ece": 0.02561879781656848,
+        "ece_bins": 15,
+        "error_auroc": 0.9243760354871466,
+        "aurc": 0.0061099134625388195,
+        "risk_at_80": 0.008333333333333333,
+        "calls": 1.3833333333333333,
+        "estimated_model_ms": 6.589808475037984,
+        "cost_fraction": 0.5505139393324467,
+        "model_cost_reduction": 0.44948606066755326,
+        "call_counts": {
+          "1": 485,
+          "2": 0,
+          "3": 115
+        },
+        "counted_model_flops": 1488696005.9333334,
+        "counted_flop_fraction": 0.32988239786015683
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.8733333333333333,
+          "mean_set_size": 0.8866666666666667,
+          "singleton_rate": 0.8866666666666667,
+          "empty_rate": 0.11333333333333333
+        },
+        "0.95": {
+          "coverage": 0.9483333333333334,
+          "mean_set_size": 1.01,
+          "singleton_rate": 0.9833333333333333,
+          "empty_rate": 0.0033333333333333335
+        }
+      }
+    },
+    {
+      "count": 600,
+      "accuracy": 0.945,
+      "correct_count": 567,
+      "nll": 0.16521605712999413,
+      "brier": 0.0882917790575988,
+      "ece": 0.03200066104700289,
+      "ece_bins": 15,
+      "error_auroc": 0.9096787985676874,
+      "aurc": 0.006959225780649434,
+      "risk_at_80": 0.008333333333333333,
+      "calls": 1.0,
+      "estimated_model_ms": 5.314025500041453,
+      "cost_fraction": 0.4439347703081815,
+      "model_cost_reduction": 0.5560652296918185,
+      "call_counts": {
+        "1": 600,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 771638464.0,
+      "counted_flop_fraction": 0.1709885334352456,
+      "method": "Static subset",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": 0.0,
+        "accuracy_difference_95ci": [
+          -0.006666666666666667,
+          0.006666666666666667
+        ],
+        "model_cost_reduction": 0.5560652296918186,
+        "model_cost_reduction_95ci": [
+          0.5560652296918186,
+          0.5560652296918186
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": true,
+      "calibrated": {
+        "count": 600,
+        "accuracy": 0.945,
+        "correct_count": 567,
+        "nll": 0.1621431930474838,
+        "brier": 0.08765344273513476,
+        "ece": 0.02740270515562965,
+        "ece_bins": 15,
+        "error_auroc": 0.9106407995296883,
+        "aurc": 0.006898463469037632,
+        "risk_at_80": 0.008333333333333333,
+        "calls": 1.0,
+        "estimated_model_ms": 5.314025500041453,
+        "cost_fraction": 0.4439347703081815,
+        "model_cost_reduction": 0.5560652296918185,
+        "call_counts": {
+          "1": 600,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 771638464.0,
+        "counted_flop_fraction": 0.1709885334352456
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.875,
+          "mean_set_size": 0.8983333333333333,
+          "singleton_rate": 0.8983333333333333,
+          "empty_rate": 0.10166666666666667
+        },
+        "0.95": {
+          "coverage": 0.9466666666666667,
+          "mean_set_size": 1.01,
+          "singleton_rate": 0.9833333333333333,
+          "empty_rate": 0.0033333333333333335
+        }
+      }
+    },
+    {
+      "count": 600,
+      "accuracy": 0.945,
+      "correct_count": 567,
+      "nll": 0.1551653879927107,
+      "brier": 0.08174616628317864,
+      "ece": 0.033699272875813834,
+      "ece_bins": 15,
+      "error_auroc": 0.9229330340441452,
+      "aurc": 0.006194816556265183,
+      "risk_at_80": 0.008333333333333333,
+      "calls": 3.0,
+      "estimated_model_ms": 11.970284500023354,
+      "cost_fraction": 1.0,
+      "model_cost_reduction": 0.0,
+      "call_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 600
+      },
+      "counted_model_flops": 4512808248.0,
+      "counted_flop_fraction": 1.0,
+      "method": "Dense UQ gate",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": 0.0,
+        "accuracy_difference_95ci": [
+          0.0,
+          0.0
+        ],
+        "model_cost_reduction": 0.0,
+        "model_cost_reduction_95ci": [
+          0.0,
+          0.0
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": false,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": false,
+      "calibrated": {
+        "count": 600,
+        "accuracy": 0.945,
+        "correct_count": 567,
+        "nll": 0.15279487750587337,
+        "brier": 0.08124830320010977,
+        "ece": 0.022304771829822753,
+        "ece_bins": 15,
+        "error_auroc": 0.9233605900272567,
+        "aurc": 0.006164529497196401,
+        "risk_at_80": 0.008333333333333333,
+        "calls": 3.0,
+        "estimated_model_ms": 11.970284500023354,
+        "cost_fraction": 1.0,
+        "model_cost_reduction": 0.0,
+        "call_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 600
+        },
+        "counted_model_flops": 4512808248.0,
+        "counted_flop_fraction": 1.0
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.875,
+          "mean_set_size": 0.89,
+          "singleton_rate": 0.89,
+          "empty_rate": 0.11
+        },
+        "0.95": {
+          "coverage": 0.9483333333333334,
+          "mean_set_size": 1.0083333333333333,
+          "singleton_rate": 0.985,
+          "empty_rate": 0.0033333333333333335
+        }
+      }
+    },
+    {
+      "count": 600,
+      "accuracy": 0.92,
+      "correct_count": 552,
+      "nll": 0.2090139466241627,
+      "brier": 0.11202416218798826,
+      "ece": 0.03431177076026215,
+      "ece_bins": 15,
+      "error_auroc": 0.9185537439613526,
+      "aurc": 0.010444970869286096,
+      "risk_at_80": 0.008333333333333333,
+      "calls": 3.0,
+      "estimated_model_ms": 11.970284500023354,
+      "cost_fraction": 1.0,
+      "model_cost_reduction": 0.0,
+      "call_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 600
+      },
+      "counted_model_flops": 4512808248.0,
+      "counted_flop_fraction": 1.0,
+      "method": "Uniform ensemble",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.025,
+        "accuracy_difference_95ci": [
+          -0.041666666666666664,
+          -0.01
+        ],
+        "model_cost_reduction": 0.0,
+        "model_cost_reduction_95ci": [
+          0.0,
+          0.0
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": false,
+      "within_one_point_dense_accuracy": false,
+      "joint_target_met": false,
+      "calibrated": {
+        "count": 600,
+        "accuracy": 0.92,
+        "correct_count": 552,
+        "nll": 0.20264656021149569,
+        "brier": 0.11125300658052273,
+        "ece": 0.0202968474948511,
+        "ece_bins": 15,
+        "error_auroc": 0.9210069444444445,
+        "aurc": 0.010229541767343238,
+        "risk_at_80": 0.008333333333333333,
+        "calls": 3.0,
+        "estimated_model_ms": 11.970284500023354,
+        "cost_fraction": 1.0,
+        "model_cost_reduction": 0.0,
+        "call_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 600
+        },
+        "counted_model_flops": 4512808248.0,
+        "counted_flop_fraction": 1.0
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.875,
+          "mean_set_size": 0.9216666666666666,
+          "singleton_rate": 0.9216666666666666,
+          "empty_rate": 0.07833333333333334
+        },
+        "0.95": {
+          "coverage": 0.9383333333333334,
+          "mean_set_size": 1.045,
+          "singleton_rate": 0.9483333333333334,
+          "empty_rate": 0.0033333333333333335
+        }
+      }
+    },
+    {
+      "count": 600,
+      "accuracy": 0.89,
+      "correct_count": 534,
+      "nll": 0.28954975287459206,
+      "brier": 0.15024671271822346,
+      "ece": 0.03072161231622362,
+      "ece_bins": 15,
+      "error_auroc": 0.9214618091022585,
+      "aurc": 0.01565244092275685,
+      "risk_at_80": 0.027083333333333334,
+      "calls": 1.0,
+      "estimated_model_ms": 2.8622454999833735,
+      "cost_fraction": 0.23911257079794465,
+      "model_cost_reduction": 0.7608874292020553,
+      "call_counts": {
+        "1": 600,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 3628146688.0,
+      "counted_flop_fraction": 0.8039665079073397,
+      "method": "Single ResNet18",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.055,
+        "accuracy_difference_95ci": [
+          -0.075,
+          -0.03666666666666667
+        ],
+        "model_cost_reduction": 0.7608874292020553,
+        "model_cost_reduction_95ci": [
+          0.7608874292020553,
+          0.7608874292020553
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": false,
+      "joint_target_met": false,
+      "calibrated": {
+        "count": 600,
+        "accuracy": 0.89,
+        "correct_count": 534,
+        "nll": 0.28485720265883097,
+        "brier": 0.1477153286139461,
+        "ece": 0.03289727312917333,
+        "ece_bins": 15,
+        "error_auroc": 0.920326864147089,
+        "aurc": 0.015792624866518903,
+        "risk_at_80": 0.029166666666666667,
+        "calls": 1.0,
+        "estimated_model_ms": 2.8622454999833735,
+        "cost_fraction": 0.23911257079794465,
+        "model_cost_reduction": 0.7608874292020553,
+        "call_counts": {
+          "1": 600,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 3628146688.0,
+        "counted_flop_fraction": 0.8039665079073397
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.9,
+          "mean_set_size": 1.01,
+          "singleton_rate": 0.9666666666666667,
+          "empty_rate": 0.011666666666666667
+        },
+        "0.95": {
+          "coverage": 0.945,
+          "mean_set_size": 1.1183333333333334,
+          "singleton_rate": 0.8833333333333333,
+          "empty_rate": 0.0
+        }
+      }
+    },
+    {
+      "count": 600,
+      "accuracy": 0.89,
+      "correct_count": 534,
+      "nll": 0.2958448018770202,
+      "brier": 0.15614063117146307,
+      "ece": 0.031104644901622625,
+      "ece_bins": 15,
+      "error_auroc": 0.8914992622857791,
+      "aurc": 0.020047906744383327,
+      "risk_at_80": 0.035416666666666666,
+      "calls": 1.0,
+      "estimated_model_ms": 3.7940134999985275,
+      "cost_fraction": 0.31695265889387386,
+      "model_cost_reduction": 0.6830473411061262,
+      "call_counts": {
+        "1": 600,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 113023096.0,
+      "counted_flop_fraction": 0.025044958657414684,
+      "method": "Single MobileNetV3-S",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": -0.055,
+        "accuracy_difference_95ci": [
+          -0.07833333333333334,
+          -0.03333333333333333
+        ],
+        "model_cost_reduction": 0.6830473411061262,
+        "model_cost_reduction_95ci": [
+          0.6830473411061262,
+          0.6830473411061262
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": false,
+      "joint_target_met": false,
+      "calibrated": {
+        "count": 600,
+        "accuracy": 0.89,
+        "correct_count": 534,
+        "nll": 0.294231505632275,
+        "brier": 0.15549518005212645,
+        "ece": 0.020998712137695295,
+        "ece_bins": 15,
+        "error_auroc": 0.8908466689365566,
+        "aurc": 0.020133543582147303,
+        "risk_at_80": 0.035416666666666666,
+        "calls": 1.0,
+        "estimated_model_ms": 3.7940134999985275,
+        "cost_fraction": 0.31695265889387386,
+        "model_cost_reduction": 0.6830473411061262,
+        "call_counts": {
+          "1": 600,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 113023096.0,
+        "counted_flop_fraction": 0.025044958657414684
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.8916666666666667,
+          "mean_set_size": 1.005,
+          "singleton_rate": 0.9716666666666667,
+          "empty_rate": 0.011666666666666667
+        },
+        "0.95": {
+          "coverage": 0.9483333333333334,
+          "mean_set_size": 1.1516666666666666,
+          "singleton_rate": 0.8533333333333334,
+          "empty_rate": 0.0
+        }
+      }
+    },
+    {
+      "count": 600,
+      "accuracy": 0.945,
+      "correct_count": 567,
+      "nll": 0.16521605712999413,
+      "brier": 0.0882917790575988,
+      "ece": 0.03200066104700289,
+      "ece_bins": 15,
+      "error_auroc": 0.9096787985676874,
+      "aurc": 0.006959225780649434,
+      "risk_at_80": 0.008333333333333333,
+      "calls": 1.0,
+      "estimated_model_ms": 5.314025500041453,
+      "cost_fraction": 0.4439347703081815,
+      "model_cost_reduction": 0.5560652296918185,
+      "call_counts": {
+        "1": 600,
+        "2": 0,
+        "3": 0
+      },
+      "counted_model_flops": 771638464.0,
+      "counted_flop_fraction": 0.1709885334352456,
+      "method": "Single EfficientNetB0",
+      "paired_vs_dense": {
+        "resamples": 3000,
+        "seed": 20261208,
+        "accuracy_difference": 0.0,
+        "accuracy_difference_95ci": [
+          -0.006666666666666667,
+          0.006666666666666667
+        ],
+        "model_cost_reduction": 0.5560652296918186,
+        "model_cost_reduction_95ci": [
+          0.5560652296918186,
+          0.5560652296918186
+        ],
+        "boundary": "Fixed trained models and test predictions; does not measure retraining variation."
+      },
+      "target_cost_met": true,
+      "within_one_point_dense_accuracy": true,
+      "joint_target_met": true,
+      "calibrated": {
+        "count": 600,
+        "accuracy": 0.945,
+        "correct_count": 567,
+        "nll": 0.1621431930474838,
+        "brier": 0.08765344273513476,
+        "ece": 0.02740270515562965,
+        "ece_bins": 15,
+        "error_auroc": 0.9106407995296883,
+        "aurc": 0.006898463469037632,
+        "risk_at_80": 0.008333333333333333,
+        "calls": 1.0,
+        "estimated_model_ms": 5.314025500041453,
+        "cost_fraction": 0.4439347703081815,
+        "model_cost_reduction": 0.5560652296918185,
+        "call_counts": {
+          "1": 600,
+          "2": 0,
+          "3": 0
+        },
+        "counted_model_flops": 771638464.0,
+        "counted_flop_fraction": 0.1709885334352456
+      },
+      "conformal": {
+        "0.9": {
+          "coverage": 0.875,
+          "mean_set_size": 0.8983333333333333,
+          "singleton_rate": 0.8983333333333333,
+          "empty_rate": 0.10166666666666667
+        },
+        "0.95": {
+          "coverage": 0.9466666666666667,
+          "mean_set_size": 1.01,
+          "singleton_rate": 0.9833333333333333,
+          "empty_rate": 0.0033333333333333335
+        }
+      }
+    }
+  ],
+  "calibration": {
+    "Adaptive RL": {
+      "temperature": 0.8894527258667312,
+      "thresholds": {
+        "0.9": 0.23690350268377125,
+        "0.95": 0.4447924456824479
+      },
+      "temperature_split": "temp",
+      "conformal_split": "conformal"
+    },
+    "Confidence cascade": {
+      "temperature": 0.9547303757242326,
+      "thresholds": {
+        "0.9": 0.26542366160385933,
+        "0.95": 0.5736214716752183
+      },
+      "temperature_split": "temp",
+      "conformal_split": "conformal"
+    },
+    "Static subset": {
+      "temperature": 0.9080886539241051,
+      "thresholds": {
+        "0.9": 0.29008947015772824,
+        "0.95": 0.55039949204663
+      },
+      "temperature_split": "temp",
+      "conformal_split": "conformal"
+    },
+    "Dense UQ gate": {
+      "temperature": 0.9449149718636435,
+      "thresholds": {
+        "0.9": 0.2725904236854617,
+        "0.95": 0.5711274585814301
+      },
+      "temperature_split": "temp",
+      "conformal_split": "conformal"
+    },
+    "Uniform ensemble": {
+      "temperature": 0.8201073976011604,
+      "thresholds": {
+        "0.9": 0.38358541335567586,
+        "0.95": 0.6116772563096354
+      },
+      "temperature_split": "temp",
+      "conformal_split": "conformal"
+    },
+    "Single ResNet18": {
+      "temperature": 1.1815943391356365,
+      "thresholds": {
+        "0.9": 0.5849484446250937,
+        "0.95": 0.7703248871067535
+      },
+      "temperature_split": "temp",
+      "conformal_split": "conformal"
+    },
+    "Single MobileNetV3-S": {
+      "temperature": 1.065436301342819,
+      "thresholds": {
+        "0.9": 0.5824109043397409,
+        "0.95": 0.7948792392398306
+      },
+      "temperature_split": "temp",
+      "conformal_split": "conformal"
+    },
+    "Single EfficientNetB0": {
+      "temperature": 0.9080886539241051,
+      "thresholds": {
+        "0.9": 0.29008947015772824,
+        "0.95": 0.55039949204663
+      },
+      "temperature_split": "temp",
+      "conformal_split": "conformal"
+    }
+  },
+  "metric_notes": {
+    "cost": "Sum of fixed per-model median elapsed times; excludes gate/controller overhead.",
+    "flops": "Sum of supplied counted model FLOPs; excludes gate/controller work.",
+    "brier": "Sum across classes, averaged across examples.",
+    "test": "Historical test reused from the supplied notebook.",
+    "confirm": "New held-out official validation images; no selection or calibration use."
+  },
+  "method_indices": {
+    "Adaptive RL": 0,
+    "Confidence cascade": 1,
+    "Static subset": 2,
+    "Dense UQ gate": 3,
+    "Uniform ensemble": 4,
+    "Single ResNet18": 5,
+    "Single MobileNetV3-S": 6,
+    "Single EfficientNetB0": 7
+  },
+  "wall_seconds": 28.455033540725708
+}
